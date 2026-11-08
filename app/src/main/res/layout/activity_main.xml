@@ -1,76 +1,153 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/main"
+    android:id="@+id/scrollPrincipal"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="24dp"
-    android:background="#F7F7F7">
+    android:background="#F7F7F7"
+    android:fillViewport="true"
+    android:clipToPadding="false">
 
-    <TextView
-        android:id="@+id/titulo"
-        android:layout_width="wrap_content"
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Armário Virtual"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        android:textColor="#222222"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="50dp" />
+        android:minHeight="600dp"
+        android:padding="20dp">
 
-    <TextView
-        android:id="@+id/subtitulo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Seu assistente de moda com IA"
-        android:textSize="16sp"
-        android:textColor="#666666"
-        app:layout_constraintTop_toBottomOf="@id/titulo"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="8dp" />
+        <TextView
+            android:id="@+id/titulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Armário Virtual"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#222222"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="12dp" />
 
-    <EditText
-        android:id="@+id/pergunta"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:hint="Digite sua pergunta..."
-        android:padding="14dp"
-        android:backgroundTint="#287A55"
-        android:inputType="textMultiLine"
-        android:minLines="2"
-        android:gravity="top"
-        app:layout_constraintTop_toBottomOf="@id/subtitulo"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="40dp" />
+        <TextView
+            android:id="@+id/subtitulo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Escolha uma roupa para analisar"
+            android:textSize="16sp"
+            android:textColor="#666666"
+            app:layout_constraintTop_toBottomOf="@id/titulo"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            android:layout_marginTop="8dp" />
 
-    <Button
-        android:id="@+id/btnPerguntar"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="Perguntar ao Gemini"
-        android:backgroundTint="#287A55"
-        app:layout_constraintTop_toBottomOf="@id/pergunta"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="16dp" />
+        <ImageView
+            android:id="@+id/imagemRoupa"
+            android:layout_width="0dp"
+            android:layout_height="220dp"
+            android:layout_marginTop="20dp"
+            android:background="#E5E5E5"
+            android:contentDescription="Foto da roupa selecionada"
+            android:scaleType="centerInside"
+            app:layout_constraintTop_toBottomOf="@id/subtitulo"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
-    <TextView
-        android:id="@+id/resposta"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:text="A resposta do Gemini aparecerá aqui."
-        android:textSize="16sp"
-        android:textColor="#333333"
-        android:padding="16dp"
-        android:background="#FFFFFF"
-        app:layout_constraintTop_toBottomOf="@id/btnPerguntar"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="24dp" />
+        <Button
+            android:id="@+id/btnTirarFoto"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Tirar foto"
+            android:backgroundTint="#287A55"
+            android:layout_marginTop="16dp"
+            app:layout_constraintTop_toBottomOf="@id/imagemRoupa"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+        <Button
+            android:id="@+id/btnEscolherFoto"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Escolher da galeria"
+            android:backgroundTint="#555555"
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/btnTirarFoto"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <Button
+            android:id="@+id/btnAnalisar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Analisar roupa"
+            android:backgroundTint="#287A55"
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/btnEscolherFoto"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <Button
+            android:id="@+id/btnSalvar"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Salvar no armário"
+            android:backgroundTint="#287A55"
+            android:visibility="gone"
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/btnAnalisar"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <Button
+            android:id="@+id/btnVerArmario"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Meu Armário"
+            android:backgroundTint="#555555"
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/btnSalvar"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <Button
+            android:id="@+id/btnMontarLook"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Montar Look"
+            android:backgroundTint="#287A55"
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/btnVerArmario"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <Button
+            android:id="@+id/btnMeusLooks"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Meus Looks"
+            android:backgroundTint="#555555"
+            android:layout_marginTop="8dp"
+            app:layout_constraintTop_toBottomOf="@id/btnMontarLook"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+        <TextView
+            android:id="@+id/resposta"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="A análise da roupa aparecerá aqui."
+            android:textSize="15sp"
+            android:textColor="#333333"
+            android:padding="16dp"
+            android:background="#FFFFFF"
+            android:gravity="top"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="20dp"
+            app:layout_constraintTop_toBottomOf="@id/btnMeusLooks"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</ScrollView>

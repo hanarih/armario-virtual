@@ -1,6 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
     id("com.google.gms.google-services")
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -47,4 +48,9 @@ dependencies {
     implementation("com.google.firebase:firebase-ai")
 
     implementation("com.google.firebase:firebase-appcheck-debug")
+
+    implementation("androidx.room:room-runtime:2.8.5")
+    implementation("androidx.room:room-ktx:2.8.5")
+
+    ksp("androidx.room:room-compiler:2.8.5")
 }
