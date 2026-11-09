@@ -75,6 +75,18 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
+        findViewById<Button>(R.id.btnLooksOcasion).setOnClickListener {
+            startActivity(
+                Intent(this, LooksPorOcasionActivity::class.java)
+            )
+        }
+
+        findViewById<Button>(R.id.btnAvaliarLook).setOnClickListener {
+            startActivity(
+                Intent(this, AvaliarLookActivity::class.java)
+            )
+        }
+
 
         banco = Room.databaseBuilder(
             applicationContext,

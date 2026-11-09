@@ -54,6 +54,12 @@
         <activity
             android:name=".DetalhesLookActivity"
             android:exported="false" />
+        <activity
+            android:name=".LooksPorOcasionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AvaliarLookActivity"
+            android:exported="false" />
     </application>
 
 </manifest>
