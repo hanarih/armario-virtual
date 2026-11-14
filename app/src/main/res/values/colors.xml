@@ -9,9 +9,6 @@
     <color name="brand_black">#181717</color>
     <color name="brand_cream">#F7F9FA</color>
 
-    <!-- ===== Papéis de cor — TEMA CLARO =====
-         Os mesmos nomes são redefinidos em values-night/colors.xml
-         para o tema escuro. Layouts e temas usam apenas estes nomes. -->
     <color name="app_background">@color/brand_cream</color>
     <color name="app_on_background">@color/brand_black</color>
     <color name="app_surface">#FFFFFF</color>
@@ -25,7 +22,7 @@
     <color name="app_on_secondary_container">@color/brand_black</color>
     <color name="app_accent">@color/brand_red</color>
 
-    <!-- Botão de destaque: vermelho da marca nos dois temas -->
+    <!-- Botão marca: destaque-->
     <color name="app_button">@color/brand_red</color>
     <color name="app_on_button">@color/brand_cream</color>
 </resources>
