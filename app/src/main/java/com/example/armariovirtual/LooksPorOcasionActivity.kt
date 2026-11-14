@@ -25,6 +25,7 @@ class LooksPorOcasionActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_looks_por_ocasion)
+        configurarToolbar()
 
         Firebase.initialize(context = this)
 
@@ -112,8 +113,9 @@ class LooksPorOcasionActivity : AppCompatActivity() {
 
                     val resultado = model.generateContent(prompt)
 
-                    txtResultado.text = resultado.text
-                        ?: "O Gemini não retornou uma sugestão."
+                    txtResultado.setMarkdown(
+                        resultado.text ?: "O Gemini não retornou uma sugestão."
+                    )
 
                 } catch (e: Exception) {
                     txtResultado.text = "Erro ao gerar look: ${e.message}"
@@ -136,12 +138,12 @@ class LooksPorOcasionActivity : AppCompatActivity() {
 
         val adapter = ArrayAdapter(
             this,
-            android.R.layout.simple_spinner_item,
+            R.layout.item_spinner,
             ocasioes
         )
 
         adapter.setDropDownViewResource(
-            android.R.layout.simple_spinner_dropdown_item
+            R.layout.item_spinner_dropdown
         )
 
         spOcasion.adapter = adapter

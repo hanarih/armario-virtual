@@ -2,4 +2,30 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- ===== Paleta do projeto ===== -->
+    <color name="brand_red">#A91B18</color>
+    <color name="brand_blue">#CEE7F3</color>
+    <color name="brand_black">#181717</color>
+    <color name="brand_cream">#F7F9FA</color>
+
+    <!-- ===== Papéis de cor — TEMA CLARO =====
+         Os mesmos nomes são redefinidos em values-night/colors.xml
+         para o tema escuro. Layouts e temas usam apenas estes nomes. -->
+    <color name="app_background">@color/brand_cream</color>
+    <color name="app_on_background">@color/brand_black</color>
+    <color name="app_surface">#FFFFFF</color>
+    <color name="app_on_surface_variant">#5C5A57</color>
+    <color name="app_outline">#D9DCCB</color>
+    <color name="app_placeholder">#E8ECD9</color>
+
+    <color name="app_primary">@color/brand_red</color>
+    <color name="app_on_primary">@color/brand_cream</color>
+    <color name="app_secondary_container">@color/brand_blue</color>
+    <color name="app_on_secondary_container">@color/brand_black</color>
+    <color name="app_accent">@color/brand_red</color>
+
+    <!-- Botão de destaque: vermelho da marca nos dois temas -->
+    <color name="app_button">@color/brand_red</color>
+    <color name="app_on_button">@color/brand_cream</color>
 </resources>

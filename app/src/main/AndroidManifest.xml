@@ -36,6 +36,10 @@
             </intent-filter>
         </activity>
         <activity
+            android:name=".AdicionarRoupaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".ArmarioActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

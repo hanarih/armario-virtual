@@ -1,8 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.ArmarioVirtual" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+    <!-- Atributos de cor e estilos compartilhados pelos dois modos.
+         Todas as cores vêm de colors.xml (values / values-night), então o
+         mesmo tema resolve para o claro ou o escuro conforme o sistema. -->
+    <style name="Common.Theme.ArmarioVirtual" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Cor principal e secundária -->
+        <item name="colorPrimary">@color/app_primary</item>
+        <item name="colorOnPrimary">@color/app_on_primary</item>
+        <item name="colorPrimaryContainer">@color/app_secondary_container</item>
+        <item name="colorOnPrimaryContainer">@color/app_on_secondary_container</item>
+        <item name="colorSecondary">@color/app_primary</item>
+        <item name="colorOnSecondary">@color/app_on_primary</item>
+        <item name="colorSecondaryContainer">@color/app_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/app_on_secondary_container</item>
+
+        <!-- Fundo e superfícies -->
+        <item name="android:colorBackground">@color/app_background</item>
+        <item name="colorOnBackground">@color/app_on_background</item>
+        <item name="colorSurface">@color/app_background</item>
+        <item name="colorOnSurface">@color/app_on_background</item>
+        <item name="colorSurfaceVariant">@color/app_surface</item>
+        <item name="colorOnSurfaceVariant">@color/app_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/app_surface</item>
+        <item name="colorSurfaceContainerLow">@color/app_surface</item>
+        <item name="colorSurfaceContainer">@color/app_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/app_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/app_surface</item>
+        <item name="colorOutline">@color/app_on_surface_variant</item>
+        <item name="colorOutlineVariant">@color/app_outline</item>
+
+        <!-- Barras do sistema -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+
+        <!-- Estilos padrão dos componentes -->
+        <item name="materialButtonStyle">@style/Widget.ArmarioVirtual.Button</item>
+        <item name="materialCardViewStyle">@style/Widget.ArmarioVirtual.CardView</item>
+    </style>
+
+    <!-- Tema claro: ícones escuros nas barras do sistema -->
+    <style name="Base.Theme.ArmarioVirtual" parent="Common.Theme.ArmarioVirtual">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
     </style>
 
     <style name="Theme.ArmarioVirtual" parent="Base.Theme.ArmarioVirtual" />
