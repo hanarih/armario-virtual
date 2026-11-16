@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Avaliar meu Look"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#222222" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="Descubra o que funciona no seu visual e como deixá-lo ainda melhor."
+            android:textSize="15sp"
+            android:textColor="#666666" />
+
+        <ImageView
+            android:id="@+id/imgLookCompleto"
+            android:layout_width="match_parent"
+            android:layout_height="320dp"
+            android:layout_marginTop="24dp"
+            android:background="#F1F1F1"
+            android:scaleType="centerInside"
+            android:contentDescription="Foto do look completo" />
+
+        <Button
+            android:id="@+id/btnEscolherFotoLook"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="16dp"
+            android:text="Escolher foto da galeria" />
+
+        <Button
+            android:id="@+id/btnTirarFotoLook"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="8dp"
+            android:text="Tirar foto" />
+
+        <Button
+            android:id="@+id/btnAnalisarLook"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="16dp"
+            android:text="Avaliar meu look" />
+
+        <TextView
+            android:id="@+id/txtResultadoAvaliacao"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:textColor="#333333"
+            android:textSize="16sp"
+            android:lineSpacingExtra="5dp" />
+
+    </LinearLayout>
+
+</ScrollView>

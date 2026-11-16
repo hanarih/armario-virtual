@@ -1,0 +1,306 @@
+package com.example.armariovirtual
+
+import android.os.Bundle
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.view.View
+import android.widget.CheckBox
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Button
+import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import androidx.room.Room
+
+import com.google.firebase.Firebase
+import com.google.firebase.ai.ai
+import com.google.firebase.ai.type.GenerativeBackend
+import com.google.firebase.ai.type.content
+
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+class MontarLookActivity : AppCompatActivity() {
+
+    private lateinit var banco: ArmarioDatabase
+    private lateinit var listaPecas: LinearLayout
+    private lateinit var textoVazio: TextView
+    private lateinit var btnAnalisar: Button
+    private lateinit var resultadoLook: TextView
+
+    private lateinit var btnSalvarLook: Button
+
+    private var analiseAtual: String? = null
+
+    private val roupasSelecionadas = mutableListOf<Roupa>()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_montar_look)
+
+        listaPecas = findViewById(R.id.listaPecasLook)
+        textoVazio = findViewById(R.id.textoNenhumaPeca)
+        btnAnalisar = findViewById(R.id.btnAnalisarLook)
+        resultadoLook = findViewById(R.id.resultadoLook)
+
+        btnSalvarLook = findViewById(R.id.btnSalvarLook)
+        btnSalvarLook.visibility = View.GONE
+        btnSalvarLook.setOnClickListener {
+            salvarLook()
+        }
+
+        banco = Room.databaseBuilder(
+            applicationContext,
+            ArmarioDatabase::class.java,
+            "armario_db"
+        )
+            .addMigrations(
+                ArmarioDatabase.MIGRATION_1_2,
+                ArmarioDatabase.MIGRATION_2_3
+            )
+            .build()
+
+        carregarRoupas()
+
+        btnAnalisar.setOnClickListener {
+            analisarLook()
+        }
+    }
+
+    private fun carregarRoupas() {
+        lifecycleScope.launch {
+            val roupas = banco.roupaDao().listarTodas()
+
+            listaPecas.removeAllViews()
+
+            if (roupas.isEmpty()) {
+                textoVazio.visibility = View.VISIBLE
+                return@launch
+            }
+
+            textoVazio.visibility = View.GONE
+
+            for (roupa in roupas) {
+                val linha = LinearLayout(this@MontarLookActivity)
+                linha.orientation = LinearLayout.HORIZONTAL
+                linha.setPadding(8, 12, 8, 12)
+
+                val imagem = ImageView(this@MontarLookActivity)
+                val bitmap = withContext(Dispatchers.IO) {
+                    BitmapFactory.decodeFile(roupa.caminhoImagem)
+                }
+
+                imagem.setImageBitmap(bitmap)
+                imagem.layoutParams = LinearLayout.LayoutParams(110, 130)
+                imagem.scaleType = ImageView.ScaleType.CENTER_CROP
+                linha.addView(imagem)
+
+                val checkBox = CheckBox(this@MontarLookActivity)
+                checkBox.text = "${roupa.nome}\n${roupa.cor} - ${roupa.estilo}"
+                checkBox.textSize = 15f
+
+                checkBox.setOnCheckedChangeListener { _, marcado ->
+
+                    analiseAtual = null
+                    btnSalvarLook.visibility = View.GONE
+                    resultadoLook.text = ""
+
+                    if (marcado) {
+                        roupasSelecionadas.add(roupa)
+                    } else {
+                        roupasSelecionadas.removeAll {
+                            it.id == roupa.id
+                        }
+                    }
+                }
+
+                linha.addView(checkBox)
+                listaPecas.addView(linha)
+            }
+        }
+    }
+
+    private fun analisarLook() {
+
+        if (roupasSelecionadas.isEmpty()) {
+            resultadoLook.text = "Selecione pelo menos uma peça de roupa."
+            return
+        }
+
+        btnAnalisar.isEnabled = false
+        resultadoLook.text = "Analisando seu look..."
+
+        lifecycleScope.launch {
+            try {
+                val imagens = withContext(Dispatchers.IO) {
+
+                    roupasSelecionadas.map { roupa ->
+
+                        val bitmap = BitmapFactory.decodeFile(
+                            roupa.caminhoImagem
+                        ) ?: throw Exception(
+                            "Não foi possível carregar uma das fotos."
+                        )
+
+                        if (maxOf(bitmap.width, bitmap.height) > 1024) {
+                            val proporcao = 1024f /
+                                    maxOf(bitmap.width, bitmap.height)
+
+                            Bitmap.createScaledBitmap(
+                                bitmap,
+                                (bitmap.width * proporcao).toInt(),
+                                (bitmap.height * proporcao).toInt(),
+                                true
+                            )
+                        } else {
+                            bitmap
+                        }
+                    }
+                }
+
+                val model = Firebase.ai(
+                    backend = GenerativeBackend.googleAI()
+                ).generativeModel("gemini-3.5-flash-lite")
+
+                val prompt = """
+                    Você é um consultor de moda.
+
+                    Analise todas as peças de roupa enviadas nas imagens
+                    como se fossem partes de um único look.
+
+                    Avalie os seguintes pontos:
+
+                    1. Harmonia das cores.
+                    2. Combinação entre as peças.
+                    3. Coerência dos estilos.
+                    4. Se as peças combinam entre si.
+                    5. Sugestões de acessórios.
+                    6. O que poderia melhorar no visual.
+
+                    Organize sua resposta neste formato:
+
+                    AVALIAÇÃO DO LOOK:
+                    [avaliação geral]
+
+                    HARMONIA DAS CORES:
+                    [análise das cores]
+
+                    COMBINAÇÃO DAS PEÇAS:
+                    [análise da combinação]
+
+                    PONTOS POSITIVOS:
+                    [o que ficou bom]
+
+                    O QUE PODE MELHORAR:
+                    [sugestões de melhoria]
+
+                    ACESSÓRIOS RECOMENDADOS:
+                    [sugestões de acessórios]
+
+                    NOTA DO LOOK:
+                    [nota de 0 a 10 e justificativa]
+
+                    Seja sincero, detalhado e construtivo.
+                    Não invente características que não aparecem nas fotos.
+                """.trimIndent()
+
+                val resposta = model.generateContent(
+                    content {
+                        imagens.forEach { bitmap ->
+                            image(bitmap)
+                        }
+
+                        text(prompt)
+                    }
+                )
+
+                val texto = resposta.text.orEmpty()
+
+                if (texto.isBlank()) {
+                    resultadoLook.text = "O Gemini não retornou uma análise."
+                    analiseAtual = null
+                    btnSalvarLook.visibility = View.GONE
+                } else {
+                    resultadoLook.text = texto
+                    analiseAtual = texto
+                    btnSalvarLook.visibility = View.VISIBLE
+                }
+
+            } catch (e: Exception) {
+                resultadoLook.text =
+                    "Erro ao analisar o look: ${e.message}"
+            } finally {
+                btnAnalisar.isEnabled = true
+            }
+        }
+    }
+
+
+    private fun salvarLook() {
+        val analise = analiseAtual ?: return
+
+        val campoNome = android.widget.EditText(this)
+        campoNome.hint = "Ex: Look casual, Faculdade..."
+
+        android.app.AlertDialog.Builder(this)
+            .setTitle("Nome do look")
+            .setMessage("Digite um nome para salvar seu look:")
+            .setView(campoNome)
+            .setNegativeButton("Cancelar", null)
+            .setPositiveButton("Salvar") { _, _ ->
+
+                val nome = campoNome.text.toString().trim()
+
+                if (nome.isBlank()) {
+                    android.widget.Toast.makeText(
+                        this,
+                        "Digite um nome para o look.",
+                        android.widget.Toast.LENGTH_SHORT
+                    ).show()
+                    return@setPositiveButton
+                }
+
+                val data = java.text.SimpleDateFormat(
+                    "dd/MM/yyyy HH:mm",
+                    java.util.Locale("pt", "BR")
+                ).format(java.util.Date())
+
+                val look = Look(
+                    nome = nome,
+                    roupas = roupasSelecionadas.joinToString(",") {
+                        it.id.toString()
+                    },
+                    analise = analise,
+                    dataCriacao = data
+                )
+
+                lifecycleScope.launch {
+                    try {
+                        withContext(Dispatchers.IO) {
+                            banco.lookDao().inserir(look)
+                        }
+
+                        android.widget.Toast.makeText(
+                            this@MontarLookActivity,
+                            "Look salvo com sucesso!",
+                            android.widget.Toast.LENGTH_SHORT
+                        ).show()
+
+                        btnSalvarLook.visibility = View.GONE
+                        analiseAtual = null
+
+                    } catch (e: Exception) {
+                        android.widget.Toast.makeText(
+                            this@MontarLookActivity,
+                            "Erro ao salvar: ${e.message}",
+                            android.widget.Toast.LENGTH_LONG
+                        ).show()
+                    }
+                }
+            }
+            .show()
+    }
+
+}
