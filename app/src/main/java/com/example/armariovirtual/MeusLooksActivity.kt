@@ -18,8 +18,8 @@ import android.graphics.BitmapFactory
 import android.widget.ImageView
 import java.io.File
 
-import android.graphics.Color
-import android.graphics.drawable.GradientDrawable
+import androidx.core.content.ContextCompat
+
 class MeusLooksActivity : AppCompatActivity() {
 
     private lateinit var banco: ArmarioDatabase
@@ -31,6 +31,7 @@ class MeusLooksActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_meus_looks)
+        configurarToolbar()
 
         listaLooks = findViewById(R.id.listaLooks)
         textoSemLooks = findViewById(R.id.textoSemLooks)
@@ -98,9 +99,9 @@ class MeusLooksActivity : AppCompatActivity() {
 
             for (look in looksFiltrados) {
 
-                val card = LinearLayout(this@MeusLooksActivity)
-                card.orientation = LinearLayout.VERTICAL
-                card.setPadding(24, 24, 24, 24)
+                // visual do card definido em res/layout/item_look.xml
+                val card = layoutInflater.inflate(R.layout.item_look, listaLooks, false)
+
                 card.setOnClickListener {
                     val intent = android.content.Intent(
                         this@MeusLooksActivity,
@@ -111,13 +112,6 @@ class MeusLooksActivity : AppCompatActivity() {
 
                     startActivity(intent)
                 }
-                card.background = GradientDrawable().apply {
-                    setColor(Color.WHITE)
-                    cornerRadius = 24f
-                    setStroke(1, Color.LTGRAY)
-                }
-
-                card.elevation = 6f
 
                 val idsRoupas = look.roupas.split(",")
                     .mapNotNull { it.toIntOrNull() }
@@ -128,62 +122,41 @@ class MeusLooksActivity : AppCompatActivity() {
                     }
                 }
 
-                val linhaImagens = LinearLayout(this@MeusLooksActivity)
-                linhaImagens.orientation = LinearLayout.HORIZONTAL
+                val linhaImagens = card.findViewById<LinearLayout>(R.id.linhaImagens)
+                val maxMiniaturas = 4
 
-                for (roupa in roupasDoLook) {
+                for (roupa in roupasDoLook.take(maxMiniaturas)) {
 
-                    val imagem = ImageView(this@MeusLooksActivity)
+                    val imagem = layoutInflater.inflate(
+                        R.layout.item_thumb,
+                        linhaImagens,
+                        false
+                    ) as ImageView
 
-                    val arquivo = File(roupa.caminhoImagem)
+                    imagem.carregarImagem(this@MeusLooksActivity, roupa.caminhoImagem, 64, 80)
 
-                    if (arquivo.exists()) {
-                        val bitmap = BitmapFactory.decodeFile(arquivo.absolutePath)
-                        imagem.setImageBitmap(bitmap)
-                    }
-
-                    val parametrosImagem = LinearLayout.LayoutParams(
-                        110,
-                        130
-                    )
-
-                    parametrosImagem.setMargins(0, 10, 10, 10)
-
-                    imagem.layoutParams = parametrosImagem
-                    imagem.scaleType = ImageView.ScaleType.CENTER_CROP
                     imagem.contentDescription = roupa.nome
 
                     linhaImagens.addView(imagem)
                 }
 
-                card.addView(linhaImagens)
-
-                val nome = TextView(this@MeusLooksActivity)
-                nome.text = look.nome
-                nome.textSize = 18f
-                nome.setTextColor(0xFF222222.toInt())
-                nome.setTypeface(null, android.graphics.Typeface.BOLD)
-
-                val data = TextView(this@MeusLooksActivity)
-                data.text = "Salvo em: ${look.dataCriacao}"
-                data.textSize = 13f
-                data.setTextColor(0xFF777777.toInt())
-
-                val analise = TextView(this@MeusLooksActivity)
-                analise.text = look.analise
-                analise.textSize = 14f
-                analise.setTextColor(0xFF333333.toInt())
-                analise.setPadding(0, 12, 0, 12)
-
-                val excluir = Button(this@MeusLooksActivity)
-                excluir.text = "Excluir look"
-                excluir.setTextColor(Color.WHITE)
-                excluir.backgroundTintList =
-                    android.content.res.ColorStateList.valueOf(
-                        Color.rgb(180, 55, 55)
+                if (roupasDoLook.size > maxMiniaturas) {
+                    val mais = TextView(this@MeusLooksActivity)
+                    mais.text = "+${roupasDoLook.size - maxMiniaturas}"
+                    mais.textSize = 16f
+                    mais.setTextColor(
+                        ContextCompat.getColor(this@MeusLooksActivity, R.color.app_on_surface_variant)
                     )
 
-                excluir.setOnClickListener {
+                    linhaImagens.addView(mais)
+                }
+
+                card.findViewById<TextView>(R.id.nomeLookItem).text = look.nome
+                card.findViewById<TextView>(R.id.dataLookItem).text =
+                    "Salvo em: ${look.dataCriacao}"
+                card.findViewById<TextView>(R.id.analiseLookItem).setMarkdown(look.analise)
+
+                card.findViewById<Button>(R.id.btnExcluirLookItem).setOnClickListener {
                     lifecycleScope.launch {
                         withContext(Dispatchers.IO) {
                             banco.lookDao().excluir(look)
@@ -199,18 +172,7 @@ class MeusLooksActivity : AppCompatActivity() {
                     }
                 }
 
-                card.addView(nome)
-                card.addView(data)
-                card.addView(analise)
-                card.addView(excluir)
-
-                val parametros = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-                parametros.bottomMargin = 20
-
-                listaLooks.addView(card, parametros)
+                listaLooks.addView(card)
             }
         }
     }

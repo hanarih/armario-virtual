@@ -12,6 +12,7 @@ class DetalhesRoupaActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_detalhes_roupa)
+        configurarToolbar()
 
         val imagem = findViewById<ImageView>(R.id.imagemDetalhes)
         val nome = findViewById<TextView>(R.id.nomeDetalhes)
@@ -26,13 +27,12 @@ class DetalhesRoupaActivity : AppCompatActivity() {
         val analiseGemini = intent.getStringExtra("analise")
 
         if (caminhoImagem != null) {
-            val bitmap = BitmapFactory.decodeFile(caminhoImagem)
-            imagem.setImageBitmap(bitmap)
+            imagem.carregarImagem(this, caminhoImagem, 360, 320)
         }
 
         nome.text = categoria ?: "Roupa"
         cor.text = "Cor: ${corRoupa ?: "Não identificada"}"
         estilo.text = "Estilo: ${estiloRoupa ?: "Não identificado"}"
-        analise.text = analiseGemini ?: "Análise não disponível."
+        analise.setMarkdown(analiseGemini ?: "Análise não disponível.")
     }
 }

@@ -11,6 +11,7 @@ import android.widget.Toast
 import android.graphics.BitmapFactory
 import java.io.File
 import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.lifecycle.lifecycleScope
 import androidx.room.Room
 import kotlinx.coroutines.Dispatchers
@@ -26,18 +27,14 @@ class DetalhesLookActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_detalhes_look)
+        configurarToolbar()
 
         val nome = findViewById<TextView>(R.id.nomeLookDetalhes)
         val data = findViewById<TextView>(R.id.dataLookDetalhes)
         val analise = findViewById<TextView>(R.id.analiseLookDetalhes)
         val imagens = findViewById<LinearLayout>(R.id.imagensDetalhes)
-        val btnVoltar = findViewById<Button>(R.id.btnVoltar)
         val btnEditarNome = findViewById<Button>(R.id.btnEditarNome)
         val btnFavorito = findViewById<Button>(R.id.btnFavorito)
-
-        btnVoltar.setOnClickListener {
-            finish()
-        }
 
         btnEditarNome.setOnClickListener {
             val look = lookAtual ?: return@setOnClickListener
@@ -46,9 +43,13 @@ class DetalhesLookActivity : AppCompatActivity() {
             campo.setText(look.nome)
             campo.hint = "Digite o novo nome"
 
-            android.app.AlertDialog.Builder(this)
+            val container = android.widget.FrameLayout(this)
+            container.setPadding(dp(24), dp(8), dp(24), 0)
+            container.addView(campo)
+
+            MaterialAlertDialogBuilder(this)
                 .setTitle("Editar nome do look")
-                .setView(campo)
+                .setView(container)
                 .setPositiveButton("Salvar") { _, _ ->
                     val novoNome = campo.text.toString().trim()
 
@@ -158,7 +159,7 @@ class DetalhesLookActivity : AppCompatActivity() {
 
                 nome.text = look.nome
                 data.text = "Salvo em: ${look.dataCriacao}"
-                analise.text = look.analise
+                analise.setMarkdown(look.analise)
 
                 val ids = look.roupas.split(",")
                     .mapNotNull { it.toIntOrNull() }
@@ -171,28 +172,25 @@ class DetalhesLookActivity : AppCompatActivity() {
                     val arquivo = File(roupa.caminhoImagem)
 
                     if (arquivo.exists()) {
-                        val imagem = ImageView(this@DetalhesLookActivity)
-
-                        imagem.setImageBitmap(
-                            BitmapFactory.decodeFile(arquivo.absolutePath)
+                        // visual definido em res/layout/item_peca_detalhe.xml
+                        val item = layoutInflater.inflate(
+                            R.layout.item_peca_detalhe,
+                            imagens,
+                            false
                         )
 
-                        imagem.layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            280
+                        val imagem = item.findViewById<ImageView>(R.id.imagemPecaDetalhe)
+                        imagem.carregarImagem(
+                            this@DetalhesLookActivity,
+                            arquivo.absolutePath,
+                            360,
+                            240
                         )
-
-                        imagem.scaleType = ImageView.ScaleType.FIT_CENTER
                         imagem.contentDescription = roupa.nome
 
-                        imagens.addView(imagem)
+                        item.findViewById<TextView>(R.id.nomePecaDetalhe).text = roupa.nome
 
-                        val texto = TextView(this@DetalhesLookActivity)
-                        texto.text = roupa.nome
-                        texto.textSize = 16f
-                        texto.setPadding(0, 8, 0, 16)
-
-                        imagens.addView(texto)
+                        imagens.addView(item)
                     }
                 }
 

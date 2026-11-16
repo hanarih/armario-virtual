@@ -13,6 +13,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.room.Room
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.firebase.Firebase
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
@@ -39,6 +40,7 @@ class MontarLookActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_montar_look)
+        configurarToolbar()
 
         listaPecas = findViewById(R.id.listaPecasLook)
         textoVazio = findViewById(R.id.textoNenhumaPeca)
@@ -83,23 +85,17 @@ class MontarLookActivity : AppCompatActivity() {
             textoVazio.visibility = View.GONE
 
             for (roupa in roupas) {
-                val linha = LinearLayout(this@MontarLookActivity)
-                linha.orientation = LinearLayout.HORIZONTAL
-                linha.setPadding(8, 12, 8, 12)
 
-                val imagem = ImageView(this@MontarLookActivity)
-                val bitmap = withContext(Dispatchers.IO) {
-                    BitmapFactory.decodeFile(roupa.caminhoImagem)
-                }
+                // visual do item definido em res/layout/item_peca_look.xml
+                val item = layoutInflater.inflate(R.layout.item_peca_look, listaPecas, false)
 
-                imagem.setImageBitmap(bitmap)
-                imagem.layoutParams = LinearLayout.LayoutParams(110, 130)
-                imagem.scaleType = ImageView.ScaleType.CENTER_CROP
-                linha.addView(imagem)
+                item.findViewById<ImageView>(R.id.imagemPeca)
+                    .carregarImagem(this@MontarLookActivity, roupa.caminhoImagem, 64, 80)
+                item.findViewById<TextView>(R.id.nomePeca).text = roupa.nome
+                item.findViewById<TextView>(R.id.detalhesPeca).text =
+                    "${roupa.cor} • ${roupa.estilo}"
 
-                val checkBox = CheckBox(this@MontarLookActivity)
-                checkBox.text = "${roupa.nome}\n${roupa.cor} - ${roupa.estilo}"
-                checkBox.textSize = 15f
+                val checkBox = item.findViewById<CheckBox>(R.id.checkPeca)
 
                 checkBox.setOnCheckedChangeListener { _, marcado ->
 
@@ -116,8 +112,10 @@ class MontarLookActivity : AppCompatActivity() {
                     }
                 }
 
-                linha.addView(checkBox)
-                listaPecas.addView(linha)
+                // tocar em qualquer parte do card marca/desmarca a peça
+                item.setOnClickListener { checkBox.toggle() }
+
+                listaPecas.addView(item)
             }
         }
     }
@@ -223,7 +221,7 @@ class MontarLookActivity : AppCompatActivity() {
                     analiseAtual = null
                     btnSalvarLook.visibility = View.GONE
                 } else {
-                    resultadoLook.text = texto
+                    resultadoLook.setMarkdown(texto)
                     analiseAtual = texto
                     btnSalvarLook.visibility = View.VISIBLE
                 }
@@ -244,10 +242,14 @@ class MontarLookActivity : AppCompatActivity() {
         val campoNome = android.widget.EditText(this)
         campoNome.hint = "Ex: Look casual, Faculdade..."
 
-        android.app.AlertDialog.Builder(this)
+        val container = android.widget.FrameLayout(this)
+        container.setPadding(dp(24), dp(8), dp(24), 0)
+        container.addView(campoNome)
+
+        MaterialAlertDialogBuilder(this)
             .setTitle("Nome do look")
             .setMessage("Digite um nome para salvar seu look:")
-            .setView(campoNome)
+            .setView(container)
             .setNegativeButton("Cancelar", null)
             .setPositiveButton("Salvar") { _, _ ->
 
@@ -264,7 +266,7 @@ class MontarLookActivity : AppCompatActivity() {
 
                 val data = java.text.SimpleDateFormat(
                     "dd/MM/yyyy HH:mm",
-                    java.util.Locale("pt", "BR")
+                    java.util.Locale.forLanguageTag("pt-BR")
                 ).format(java.util.Date())
 
                 val look = Look(

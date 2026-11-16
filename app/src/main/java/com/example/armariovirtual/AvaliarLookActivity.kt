@@ -18,6 +18,7 @@ import android.graphics.Color
 import java.io.File
 import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
 
@@ -61,6 +62,7 @@ class AvaliarLookActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_avaliar_look)
+        configurarToolbar()
 
         Firebase.initialize(context = this)
 
@@ -185,6 +187,9 @@ class AvaliarLookActivity : AppCompatActivity() {
 
                         ACESSÓRIOS RECOMENDADOS
                         Sugira acessórios que poderiam complementar o visual.
+                        
+                        NOTA DO LOOK:
+                        [nota de 0 a 10 e justificativa]
 
                         REGRAS:
                         - Explique cada avaliação de maneira clara.
@@ -209,7 +214,7 @@ class AvaliarLookActivity : AppCompatActivity() {
                         txtResultado.text =
                             "O Gemini não retornou uma avaliação."
                     } else {
-                        txtResultado.text = formatarAnalise(texto)
+                        txtResultado.setMarkdown(texto)
                     }
 
                 } catch (e: Exception) {
@@ -220,74 +225,5 @@ class AvaliarLookActivity : AppCompatActivity() {
                 }
             }
         }
-    }
-
-    private fun formatarAnalise(texto: String): SpannableStringBuilder {
-
-        val resultado = SpannableStringBuilder()
-
-        val titulos = listOf(
-            "ESTILO IDENTIFICADO",
-            "HARMONIA DAS CORES",
-            "COMBINAÇÃO DAS PEÇAS",
-            "PONTOS POSITIVOS",
-            "O QUE PODE MELHORAR",
-            "ACESSÓRIOS RECOMENDADOS"
-        )
-
-        val linhas = texto.lines()
-
-        for (linhaOriginal in linhas) {
-
-            val linha = linhaOriginal
-                .trim()
-                .replace("**", "")
-                .replace("##", "")
-                .replace("#", "")
-
-            if (linha.isBlank()) {
-                resultado.append("\n")
-                continue
-            }
-
-            val inicio = resultado.length
-            resultado.append(linha)
-            val fim = resultado.length
-
-            val titulo = titulos.any { nome ->
-                linha.uppercase()
-                    .trim()
-                    .removePrefix(Regex("^[0-9]+[.)\\-:]?").find(linha)?.value ?: "")
-                    .trim()
-                    .startsWith(nome)
-            }
-
-            if (titulo) {
-                resultado.setSpan(
-                    StyleSpan(Typeface.BOLD),
-                    inicio,
-                    fim,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-
-                resultado.setSpan(
-                    RelativeSizeSpan(1.15f),
-                    inicio,
-                    fim,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-
-                resultado.setSpan(
-                    ForegroundColorSpan(Color.rgb(40, 122, 85)),
-                    inicio,
-                    fim,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-            }
-
-            resultado.append("\n\n")
-        }
-
-        return resultado
     }
 }

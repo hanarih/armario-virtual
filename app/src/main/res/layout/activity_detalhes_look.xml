@@ -1,90 +1,125 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F7F7F7"
-    android:fillViewport="true">
+    android:background="@color/app_background"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Widget.ArmarioVirtual.Toolbar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:layout_height="?attr/actionBarSize"
+        app:navigationContentDescription="Voltar"
+        app:navigationIcon="?attr/homeAsUpIndicator"
+        app:title="Detalhes do look" />
 
-        <Button
-            android:id="@+id/btnVoltar"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Voltar"
-            android:backgroundTint="#555555" />
-
-        <Button
-            android:id="@+id/btnEditarNome"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Editar nome"
-            android:layout_marginTop="10dp" />
-
-        <Button
-            android:id="@+id/btnFavorito"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Adicionar aos favoritos"
-            android:layout_marginTop="10dp" />
-
-        <TextView
-            android:id="@+id/nomeLookDetalhes"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Nome do look"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            android:textColor="#222222"
-            android:layout_marginTop="20dp" />
-
-        <TextView
-            android:id="@+id/dataLookDetalhes"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textColor="#777777"
-            android:textSize="14sp"
-            android:layout_marginTop="6dp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Peças deste look"
-            android:textSize="19sp"
-            android:textStyle="bold"
-            android:textColor="#222222"
-            android:layout_marginTop="24dp" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
 
         <LinearLayout
-            android:id="@+id/imagensDetalhes"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_marginTop="12dp" />
+            android:paddingStart="20dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Análise do Gemini"
-            android:textSize="19sp"
-            android:textStyle="bold"
-            android:textColor="#222222"
-            android:layout_marginTop="24dp" />
+            <TextView
+                android:id="@+id/nomeLookDetalhes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Nome do look"
+                android:textAppearance="?attr/textAppearanceHeadlineMedium"
+                android:textColor="?attr/colorOnSurface"
+                android:textStyle="bold" />
 
-        <TextView
-            android:id="@+id/analiseLookDetalhes"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textColor="#333333"
-            android:textSize="15sp"
-            android:background="#FFFFFF"
-            android:padding="16dp"
-            android:layout_marginTop="12dp" />
+            <TextView
+                android:id="@+id/dataLookDetalhes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurfaceVariant" />
 
-    </LinearLayout>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="horizontal">
 
-</ScrollView>
+                <Button
+                    android:id="@+id/btnEditarNome"
+                    style="@style/Widget.ArmarioVirtual.Button.Outlined"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="6dp"
+                    android:layout_weight="1"
+                    android:text="Editar nome" />
+
+                <Button
+                    android:id="@+id/btnFavorito"
+                    style="@style/Widget.ArmarioVirtual.Button.Tonal"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:text="Adicionar aos favoritos"
+                    app:icon="@drawable/ic_star" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:text="Peças deste look"
+                android:textAppearance="?attr/textAppearanceTitleMedium"
+                android:textColor="?attr/colorOnSurface"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/imagensDetalhes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Análise do Hanna"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
+                        android:textColor="@color/app_accent"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/analiseLookDetalhes"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:lineSpacingExtra="4dp"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="?attr/colorOnSurface"
+                        android:textIsSelectable="true" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
