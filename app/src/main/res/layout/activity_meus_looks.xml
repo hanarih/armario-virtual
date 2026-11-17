@@ -12,9 +12,9 @@
         style="@style/Widget.ArmarioVirtual.Toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        app:navigationContentDescription="Voltar"
+        app:navigationContentDescription="@string/action_back"
         app:navigationIcon="?attr/homeAsUpIndicator"
-        app:title="Meus Looks" />
+        app:title="@string/my_looks_title" />
 
     <com.google.android.material.button.MaterialButtonToggleGroup
         android:id="@+id/grupoFiltroLooks"
@@ -33,7 +33,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Todos" />
+            android:text="@string/filter_all_looks" />
 
         <Button
             android:id="@+id/btnFavoritosLooks"
@@ -41,7 +41,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Favoritos" />
+            android:text="@string/filter_favorites" />
     </com.google.android.material.button.MaterialButtonToggleGroup>
 
     <FrameLayout
@@ -72,7 +72,7 @@
             android:layout_gravity="center"
             android:gravity="center"
             android:padding="30dp"
-            android:text="Você ainda não salvou nenhum look."
+            android:text="@string/my_looks_empty"
             android:textAppearance="?attr/textAppearanceBodyLarge"
             android:textColor="?attr/colorOnSurfaceVariant"
             android:visibility="gone" />

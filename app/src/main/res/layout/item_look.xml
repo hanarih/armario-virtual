@@ -54,6 +54,6 @@
             android:layout_height="wrap_content"
             android:layout_gravity="end"
             android:layout_marginTop="4dp"
-            android:text="Excluir look" />
+            android:text="@string/look_delete" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

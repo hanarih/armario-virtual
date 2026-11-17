@@ -20,7 +20,7 @@
             android:layout_height="80dp"
             android:background="@drawable/bg_image_rounded"
             android:clipToOutline="true"
-            android:contentDescription="Foto da peça"
+            android:contentDescription="@string/cd_piece_photo"
             android:scaleType="centerCrop" />
 
         <LinearLayout

@@ -52,10 +52,10 @@ class AvaliarLookActivity : AppCompatActivity() {
                 imagemSelecionada = uri
                 imgLook.setImageURI(uri)
                 txtResultado.text =
-                    "Foto tirada com sucesso! Agora você pode avaliar seu look."
+                    getString(R.string.rate_photo_taken)
             }
         } else {
-            txtResultado.text = "A foto não foi tirada."
+            txtResultado.text = getString(R.string.photo_not_taken)
         }
     }
 
@@ -84,7 +84,7 @@ class AvaliarLookActivity : AppCompatActivity() {
                 imagemSelecionada = uri
                 imgLook.setImageURI(uri)
                 txtResultado.text =
-                    "Foto selecionada! Agora você pode avaliar seu look."
+                    getString(R.string.rate_photo_selected)
             }
         }
 
@@ -117,7 +117,7 @@ class AvaliarLookActivity : AppCompatActivity() {
 
             } catch (e: Exception) {
                 txtResultado.text =
-                    "Erro ao abrir a câmera: ${e.message}"
+                    getString(R.string.err_open_camera, e.message)
             }
         }
 
@@ -127,12 +127,12 @@ class AvaliarLookActivity : AppCompatActivity() {
 
             if (uri == null) {
                 txtResultado.text =
-                    "Escolha ou tire uma foto do seu look primeiro."
+                    getString(R.string.rate_choose_first)
                 return@setOnClickListener
             }
 
             btnAnalisar.isEnabled = false
-            txtResultado.text = "Analisando seu look..."
+            txtResultado.text = getString(R.string.analyzing_look)
 
             lifecycleScope.launch {
                 try {
@@ -141,7 +141,7 @@ class AvaliarLookActivity : AppCompatActivity() {
                         contentResolver.openInputStream(uri)?.use {
                             BitmapFactory.decodeStream(it)
                         }
-                    } ?: throw Exception("Não foi possível abrir a imagem.")
+                    } ?: throw Exception(getString(R.string.err_open_image))
 
                     val bitmapFinal =
                         if (maxOf(bitmap.width, bitmap.height) > 1024) {
@@ -199,6 +199,7 @@ class AvaliarLookActivity : AppCompatActivity() {
                           de se vestir.
                         - Não misture as informações entre as seções.
                         - Não escreva tudo em um único parágrafo.
+                        - Responda em ${idiomaDaResposta()}, traduzindo também os títulos das seções.
                     """.trimIndent()
 
                     val resultado = model.generateContent(
@@ -212,14 +213,14 @@ class AvaliarLookActivity : AppCompatActivity() {
 
                     if (texto.isNullOrBlank()) {
                         txtResultado.text =
-                            "O Gemini não retornou uma avaliação."
+                            getString(R.string.gemini_no_evaluation)
                     } else {
                         txtResultado.setMarkdown(texto)
                     }
 
                 } catch (e: Exception) {
                     txtResultado.text =
-                        "Erro ao avaliar o look: ${e.message}"
+                        getString(R.string.rate_err, e.message)
                 } finally {
                     btnAnalisar.isEnabled = true
                 }

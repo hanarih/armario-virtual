@@ -12,9 +12,9 @@
         style="@style/Widget.ArmarioVirtual.Toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        app:navigationContentDescription="Voltar"
+        app:navigationContentDescription="@string/action_back"
         app:navigationIcon="?attr/homeAsUpIndicator"
-        app:title="Avaliar meu Look" />
+        app:title="@string/rate_title" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -34,7 +34,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Descubra o que funciona no seu visual e como deixá-lo ainda melhor."
+                android:text="@string/rate_subtitle"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -48,7 +48,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="320dp"
                     android:background="@color/app_placeholder"
-                    android:contentDescription="Foto do look completo"
+                    android:contentDescription="@string/cd_look_photo"
                     android:scaleType="centerInside" />
             </com.google.android.material.card.MaterialCardView>
 
@@ -65,7 +65,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:text="Tirar foto"
+                    android:text="@string/action_take_photo"
                     app:icon="@drawable/ic_camera" />
 
                 <Button
@@ -75,7 +75,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:text="Galeria"
+                    android:text="@string/action_gallery"
                     app:icon="@drawable/ic_image" />
             </LinearLayout>
 
@@ -84,7 +84,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Avaliar meu look"
+                android:text="@string/rate_button"
                 app:icon="@drawable/ic_auto_awesome" />
 
             <TextView

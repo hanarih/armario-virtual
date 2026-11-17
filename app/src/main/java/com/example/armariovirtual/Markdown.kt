@@ -15,10 +15,7 @@ private val REGEX_MARCADOR = Regex("^(\\s*)[*\\-+•]\\s+(.*)$")
 private val REGEX_TITULO = Regex("^[A-ZÀ-ÖØ-Ý0-9][A-ZÀ-ÖØ-Ý0-9 ,/()&\\-]{3,}:?$")
 private val REGEX_INLINE = Regex("\\*\\*(.+?)\\*\\*|\\*(\\S(?:.*?\\S)?)\\*")
 
-/**
- * Converte o Markdown devolvido pelo Gemini em texto formatado do Android
- * (negrito, itálico, títulos coloridos e marcadores), sem mostrar os "*" e "#".
- */
+
 fun formatarMarkdown(texto: String, corTitulo: Int): CharSequence {
     val sb = SpannableStringBuilder()
     var ultimaVazia = true

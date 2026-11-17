@@ -12,9 +12,9 @@
         style="@style/Widget.ArmarioVirtual.Toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        app:navigationContentDescription="Voltar"
+        app:navigationContentDescription="@string/action_back"
         app:navigationIcon="?attr/homeAsUpIndicator"
-        app:title="Montar Look" />
+        app:title="@string/make_look_title" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -34,7 +34,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Escolha as peças do seu armário para montar uma combinação."
+                android:text="@string/make_look_subtitle"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -42,7 +42,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
-                android:text="Selecione suas roupas"
+                android:text="@string/make_look_select"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textColor="?attr/colorOnSurface"
                 android:textStyle="bold" />
@@ -60,7 +60,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:gravity="center"
-                android:text="Nenhuma roupa cadastrada no armário."
+                android:text="@string/make_look_empty"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:visibility="gone" />
@@ -70,7 +70,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Analisar meu look"
+                android:text="@string/make_look_analyze"
                 app:icon="@drawable/ic_auto_awesome" />
 
             <TextView
@@ -89,7 +89,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:text="Salvar Look"
+                android:text="@string/look_save"
                 android:visibility="gone" />
         </LinearLayout>
     </ScrollView>

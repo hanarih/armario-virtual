@@ -91,9 +91,11 @@ class MontarLookActivity : AppCompatActivity() {
 
                 item.findViewById<ImageView>(R.id.imagemPeca)
                     .carregarImagem(this@MontarLookActivity, roupa.caminhoImagem, 64, 80)
-                item.findViewById<TextView>(R.id.nomePeca).text = roupa.nome
+                item.findViewById<TextView>(R.id.nomePeca).text =
+                    Tipo.CATEGORIA.rotulo(this@MontarLookActivity, roupa.nome)
                 item.findViewById<TextView>(R.id.detalhesPeca).text =
-                    "${roupa.cor} • ${roupa.estilo}"
+                    "${Tipo.COR.rotulo(this@MontarLookActivity, roupa.cor)} • " +
+                            Tipo.ESTILO.rotulo(this@MontarLookActivity, roupa.estilo)
 
                 val checkBox = item.findViewById<CheckBox>(R.id.checkPeca)
 
@@ -123,12 +125,12 @@ class MontarLookActivity : AppCompatActivity() {
     private fun analisarLook() {
 
         if (roupasSelecionadas.isEmpty()) {
-            resultadoLook.text = "Selecione pelo menos uma peça de roupa."
+            resultadoLook.text = getString(R.string.make_look_select_one)
             return
         }
 
         btnAnalisar.isEnabled = false
-        resultadoLook.text = "Analisando seu look..."
+        resultadoLook.text = getString(R.string.analyzing_look)
 
         lifecycleScope.launch {
             try {
@@ -136,10 +138,8 @@ class MontarLookActivity : AppCompatActivity() {
 
                     roupasSelecionadas.map { roupa ->
 
-                        val bitmap = BitmapFactory.decodeFile(
-                            roupa.caminhoImagem
-                        ) ?: throw Exception(
-                            "Não foi possível carregar uma das fotos."
+                        val bitmap = BitmapFactory.decodeFile(roupa.caminhoImagem.paraCaminhoDeArquivo()) ?: throw Exception(
+                            getString(R.string.err_load_photo)
                         )
 
                         if (maxOf(bitmap.width, bitmap.height) > 1024) {
@@ -202,6 +202,7 @@ class MontarLookActivity : AppCompatActivity() {
 
                     Seja sincero, detalhado e construtivo.
                     Não invente características que não aparecem nas fotos.
+                    Responda em ${idiomaDaResposta()}, traduzindo também os títulos das seções.
                 """.trimIndent()
 
                 val resposta = model.generateContent(
@@ -217,7 +218,7 @@ class MontarLookActivity : AppCompatActivity() {
                 val texto = resposta.text.orEmpty()
 
                 if (texto.isBlank()) {
-                    resultadoLook.text = "O Gemini não retornou uma análise."
+                    resultadoLook.text = getString(R.string.gemini_no_analysis)
                     analiseAtual = null
                     btnSalvarLook.visibility = View.GONE
                 } else {
@@ -228,7 +229,7 @@ class MontarLookActivity : AppCompatActivity() {
 
             } catch (e: Exception) {
                 resultadoLook.text =
-                    "Erro ao analisar o look: ${e.message}"
+                    getString(R.string.make_look_err, e.message)
             } finally {
                 btnAnalisar.isEnabled = true
             }
@@ -240,33 +241,34 @@ class MontarLookActivity : AppCompatActivity() {
         val analise = analiseAtual ?: return
 
         val campoNome = android.widget.EditText(this)
-        campoNome.hint = "Ex: Look casual, Faculdade..."
+        campoNome.hint = getString(R.string.make_look_name_hint)
 
         val container = android.widget.FrameLayout(this)
         container.setPadding(dp(24), dp(8), dp(24), 0)
         container.addView(campoNome)
 
         MaterialAlertDialogBuilder(this)
-            .setTitle("Nome do look")
-            .setMessage("Digite um nome para salvar seu look:")
+            .setTitle(getString(R.string.make_look_name_title))
+            .setMessage(getString(R.string.make_look_name_message))
             .setView(container)
-            .setNegativeButton("Cancelar", null)
-            .setPositiveButton("Salvar") { _, _ ->
+            .setNegativeButton(getString(R.string.action_cancel), null)
+            .setPositiveButton(getString(R.string.action_save)) { _, _ ->
 
                 val nome = campoNome.text.toString().trim()
 
                 if (nome.isBlank()) {
                     android.widget.Toast.makeText(
                         this,
-                        "Digite um nome para o look.",
+                        getString(R.string.make_look_name_empty),
                         android.widget.Toast.LENGTH_SHORT
                     ).show()
                     return@setPositiveButton
                 }
 
-                val data = java.text.SimpleDateFormat(
-                    "dd/MM/yyyy HH:mm",
-                    java.util.Locale.forLanguageTag("pt-BR")
+                val data = java.text.DateFormat.getDateTimeInstance(
+                    java.text.DateFormat.SHORT,
+                    java.text.DateFormat.SHORT,
+                    java.util.Locale.getDefault()
                 ).format(java.util.Date())
 
                 val look = Look(
@@ -286,7 +288,7 @@ class MontarLookActivity : AppCompatActivity() {
 
                         android.widget.Toast.makeText(
                             this@MontarLookActivity,
-                            "Look salvo com sucesso!",
+                            getString(R.string.make_look_saved),
                             android.widget.Toast.LENGTH_SHORT
                         ).show()
 
@@ -296,7 +298,7 @@ class MontarLookActivity : AppCompatActivity() {
                     } catch (e: Exception) {
                         android.widget.Toast.makeText(
                             this@MontarLookActivity,
-                            "Erro ao salvar: ${e.message}",
+                            getString(R.string.make_look_save_err, e.message),
                             android.widget.Toast.LENGTH_LONG
                         ).show()
                     }

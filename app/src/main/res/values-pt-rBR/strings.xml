@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Armário Virtual</string>
+    <string name="action_back">Voltar</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_edit">Editar</string>
+    <string name="action_delete">Excluir</string>
+    <string name="action_share">Compartilhar</string>
+    <string name="action_take_photo">Tirar foto</string>
+    <string name="action_gallery">Galeria</string>
+    <string name="gemini_analysis">Análise do Gemini</string>
+    <string name="label_category">Categoria</string>
+    <string name="label_color">Cor</string>
+    <string name="label_style">Estilo</string>
+    <string name="item_color">Cor: %1$s</string>
+    <string name="item_style">Estilo: %1$s</string>
+    <string name="filter_all">Todas</string>
+    <string name="saved_on">Salvo em: %1$s</string>
+    <string name="cd_piece_photo">Foto da peça</string>
+    <string name="cd_item_photo">Foto da roupa</string>
+    <string name="cd_selected_photo">Foto da roupa selecionada</string>
+    <string name="cd_look_photo">Foto do look completo</string>
+    <string name="photo_not_taken">A foto não foi tirada.</string>
+    <string name="err_open_image">Não foi possível abrir a imagem.</string>
+    <string name="err_open_camera">Erro ao abrir a câmera: %1$s</string>
+    <string name="err_load_photo">Não foi possível carregar uma das fotos.</string>
+    <string name="gemini_no_analysis">O Gemini não retornou uma análise.</string>
+    <string name="gemini_no_evaluation">O Gemini não retornou uma avaliação.</string>
+    <string name="gemini_no_suggestion">O Gemini não retornou uma sugestão.</string>
+    <string name="analyzing_look">Analisando seu look...</string>
+    <string name="home_tagline">Seu guarda-roupa inteligente</string>
+    <string name="home_hero_label">NOVA PEÇA</string>
+    <string name="home_hero_title">Adicione uma roupa ao seu armário</string>
+    <string name="home_hero_desc">Tire uma foto ou escolha da galeria e a IA identifica a categoria, a cor e o estilo.</string>
+    <string name="home_add_button">Adicionar roupa</string>
+    <string name="home_explore">Explorar</string>
+    <string name="home_wardrobe_desc">Veja e filtre suas peças</string>
+    <string name="home_make_desc">Combine peças e receba uma análise</string>
+    <string name="home_looks_desc">Looks salvos e favoritos</string>
+    <string name="home_occasion_title">Por Ocasião</string>
+    <string name="home_occasion_desc">Sugestões para cada momento</string>
+    <string name="home_rate_desc">Envie uma foto e descubra o que pode melhorar</string>
+    <string name="register_title_new">Adicionar roupa</string>
+    <string name="register_title_edit">Editar roupa</string>
+    <string name="register_analyze">Analisar roupa</string>
+    <string name="register_save_wardrobe">Salvar no armário</string>
+    <string name="register_save_changes">Salvar alterações</string>
+    <string name="register_placeholder">A análise da roupa aparecerá aqui.</string>
+    <string name="register_photo_selected">Foto selecionada! Agora clique em Analisar roupa.</string>
+    <string name="register_photo_taken">Foto tirada com sucesso! Agora clique em Analisar roupa.</string>
+    <string name="register_analyze_before_save">Analise uma roupa antes de salvar.</string>
+    <string name="register_saving">Salvando roupa no armário...</string>
+    <string name="register_saved_msg">Roupa salva com sucesso no seu armário!</string>
+    <string name="register_edit_data">Dados da peça</string>
+    <string name="delete_look_message">Este look será removido dos seus looks salvos. Deseja continuar?</string>
+    <string name="register_subtitle">Escolha uma roupa para analisar</string>
+    <string name="register_analyzing">Analisando sua roupa...</string>
+    <string name="register_choose_photo_first">Escolha uma foto primeiro.</string>
+    <string name="register_updated">Peça atualizada!</string>
+    <string name="register_err_save">Erro ao salvar a peça: %1$s</string>
+    <string name="register_err_analyze">Erro ao analisar a roupa: %1$s</string>
+    <string name="wardrobe_title">Meu Armário</string>
+    <string name="wardrobe_subtitle">Suas roupas salvas</string>
+    <string name="wardrobe_count">%1$d de %2$d peças</string>
+    <string name="wardrobe_empty">Seu armário ainda está vazio.</string>
+    <string name="wardrobe_none_found">Nenhuma roupa encontrada.</string>
+    <string name="details_item_title">Detalhes da roupa</string>
+    <string name="detail_not_found">Roupa não encontrada.</string>
+    <string name="detail_analysis_unavailable">Análise não disponível.</string>
+    <string name="delete_item_title">Excluir peça</string>
+    <string name="delete_item_message">Esta peça será removida do seu armário. Deseja continuar?</string>
+    <string name="item_deleted">Peça excluída.</string>
+    <string name="share_chooser">Compartilhar via</string>
+    <string name="share_item_subject">Peça do meu Armário Virtual</string>
+    <string name="share_item_text">Minha peça: %1$s\nCor: %2$s\nEstilo: %3$s</string>
+    <string name="make_look_title">Montar Look</string>
+    <string name="make_look_subtitle">Escolha as peças do seu armário para montar uma combinação.</string>
+    <string name="make_look_select">Selecione suas roupas</string>
+    <string name="make_look_empty">Nenhuma roupa cadastrada no armário.</string>
+    <string name="make_look_analyze">Analisar meu look</string>
+    <string name="make_look_select_one">Selecione pelo menos uma peça de roupa.</string>
+    <string name="make_look_err">Erro ao analisar o look: %1$s</string>
+    <string name="make_look_name_hint">Ex: Look casual, Faculdade...</string>
+    <string name="make_look_name_title">Nome do look</string>
+    <string name="make_look_name_message">Digite um nome para salvar seu look:</string>
+    <string name="make_look_name_empty">Digite um nome para o look.</string>
+    <string name="make_look_saved">Look salvo com sucesso!</string>
+    <string name="make_look_save_err">Erro ao salvar: %1$s</string>
+    <string name="my_looks_title">Meus Looks</string>
+    <string name="filter_all_looks">Todos</string>
+    <string name="filter_favorites">Favoritos</string>
+    <string name="my_looks_empty">Você ainda não salvou nenhum look.</string>
+    <string name="my_looks_empty_fav">Você ainda não favoritou nenhum look.</string>
+    <string name="look_deleted">Look excluído!</string>
+    <string name="look_delete">Excluir look</string>
+    <string name="look_save">Salvar look</string>
+    <string name="details_look_title">Detalhes do look</string>
+    <string name="details_look_pieces">Peças deste look</string>
+    <string name="look_name_placeholder">Nome do look</string>
+    <string name="look_edit_name">Editar nome</string>
+    <string name="look_edit_name_title">Editar nome do look</string>
+    <string name="look_new_name_hint">Digite o novo nome</string>
+    <string name="look_name_updated">Nome atualizado!</string>
+    <string name="look_add_favorite">Adicionar aos favoritos</string>
+    <string name="look_remove_favorite">Remover dos favoritos</string>
+    <string name="look_favorited">Look favoritado!</string>
+    <string name="look_unfavorited">Look removido dos favoritos!</string>
+    <string name="look_not_found">Look não encontrado.</string>
+    <string name="err_load_look">Erro ao carregar look: %1$s</string>
+    <string name="share_look_text">Look: %1$s\nSalvo em: %2$s\n\n%3$s</string>
+    <string name="occasion_title">Looks por Ocasião</string>
+    <string name="occasion_subtitle">Descubra combinações ideais para cada momento.</string>
+    <string name="occasion_question">Qual é a ocasião?</string>
+    <string name="occasion_generate">Gerar meu look</string>
+    <string name="occasion_creating">Criando seu look...</string>
+    <string name="occasion_err">Erro ao gerar look: %1$s</string>
+    <string name="rate_title">Avaliar meu Look</string>
+    <string name="rate_button">Avaliar meu look</string>
+    <string name="rate_subtitle">Descubra o que funciona no seu visual e como deixá-lo ainda melhor.</string>
+    <string name="rate_photo_taken">Foto tirada com sucesso! Agora você pode avaliar seu look.</string>
+    <string name="rate_photo_selected">Foto selecionada! Agora você pode avaliar seu look.</string>
+    <string name="rate_choose_first">Escolha ou tire uma foto do seu look primeiro.</string>
+    <string name="rate_err">Erro ao avaliar o look: %1$s</string>
+    <string-array name="categoria_rotulos">
+        <item>Camisetas</item>
+        <item>Camisas</item>
+        <item>Calças</item>
+        <item>Bermudas</item>
+        <item>Shorts</item>
+        <item>Saias</item>
+        <item>Vestidos</item>
+        <item>Casacos</item>
+        <item>Jaquetas</item>
+        <item>Tênis</item>
+        <item>Sapatos</item>
+        <item>Acessórios</item>
+        <item>Outros</item>
+    </string-array>
+    <string-array name="cor_rotulos">
+        <item>Preto</item>
+        <item>Branco</item>
+        <item>Cinza</item>
+        <item>Vermelho</item>
+        <item>Azul</item>
+        <item>Verde</item>
+        <item>Amarelo</item>
+        <item>Rosa</item>
+        <item>Roxo</item>
+        <item>Marrom</item>
+        <item>Bege</item>
+        <item>Laranja</item>
+        <item>Multicolorido</item>
+        <item>Outras</item>
+    </string-array>
+    <string-array name="estilo_rotulos">
+        <item>Casual</item>
+        <item>Social</item>
+        <item>Esportivo</item>
+        <item>Elegante</item>
+        <item>Streetwear</item>
+        <item>Gótico</item>
+        <item>Alternativo</item>
+        <item>Formal</item>
+        <item>Outros</item>
+    </string-array>
+    <string-array name="ocasiao_rotulos">
+        <item>Faculdade</item>
+        <item>Trabalho</item>
+        <item>Encontro</item>
+        <item>Festa</item>
+        <item>Passeio</item>
+        <item>Academia</item>
+    </string-array>
+</resources>

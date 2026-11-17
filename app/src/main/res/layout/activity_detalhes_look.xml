@@ -12,9 +12,9 @@
         style="@style/Widget.ArmarioVirtual.Toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        app:navigationContentDescription="Voltar"
+        app:navigationContentDescription="@string/action_back"
         app:navigationIcon="?attr/homeAsUpIndicator"
-        app:title="Detalhes do look" />
+        app:title="@string/details_look_title" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -35,7 +35,7 @@
                 android:id="@+id/nomeLookDetalhes"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Nome do look"
+                android:text="@string/look_name_placeholder"
                 android:textAppearance="?attr/textAppearanceHeadlineMedium"
                 android:textColor="?attr/colorOnSurface"
                 android:textStyle="bold" />
@@ -61,24 +61,33 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:text="Editar nome" />
+                    android:text="@string/look_edit_name" />
 
                 <Button
-                    android:id="@+id/btnFavorito"
-                    style="@style/Widget.ArmarioVirtual.Button.Tonal"
+                    android:id="@+id/btnCompartilharLook"
+                    style="@style/Widget.ArmarioVirtual.Button.Outlined"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:text="Adicionar aos favoritos"
-                    app:icon="@drawable/ic_star" />
+                    android:text="@string/action_share"
+                    app:icon="@drawable/ic_share" />
             </LinearLayout>
+
+            <Button
+                android:id="@+id/btnFavorito"
+                style="@style/Widget.ArmarioVirtual.Button.Tonal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/look_add_favorite"
+                app:icon="@drawable/ic_star" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="28dp"
-                android:text="Peças deste look"
+                android:text="@string/details_look_pieces"
                 android:textAppearance="?attr/textAppearanceTitleMedium"
                 android:textColor="?attr/colorOnSurface"
                 android:textStyle="bold" />
@@ -104,7 +113,7 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Análise do Hanna"
+                        android:text="@string/gemini_analysis"
                         android:textAppearance="?attr/textAppearanceTitleMedium"
                         android:textColor="@color/app_accent"
                         android:textStyle="bold" />

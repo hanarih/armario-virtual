@@ -47,6 +47,8 @@ dependencies {
 
     implementation("com.google.firebase:firebase-ai")
 
+    implementation("androidx.recyclerview:recyclerview:1.4.0")
+
     implementation("com.google.firebase:firebase-appcheck-debug")
 
     implementation("androidx.room:room-runtime:2.8.5")

@@ -5,6 +5,7 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
+        android:name=".ArmarioApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -36,7 +37,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".AdicionarRoupaActivity"
+            android:name=".CadastroActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity

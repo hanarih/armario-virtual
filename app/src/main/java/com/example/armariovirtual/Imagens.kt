@@ -2,6 +2,7 @@ package com.example.armariovirtual
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.net.Uri
 import android.util.LruCache
 import android.widget.ImageView
 import androidx.lifecycle.LifecycleOwner
@@ -11,12 +12,11 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
-/**
- * Carregamento de fotos do armário sem travar a rolagem:
- *  - decodifica já reduzida (inSampleSize) em vez do tamanho original da câmera;
- *  - decodifica em segundo plano (Dispatchers.IO);
- *  - guarda em cache, então voltar para a tela ou filtrar é instantâneo.
- */
+fun String.paraCaminhoDeArquivo(): String = Uri.parse(this).path ?: this
+
+
+fun File.paraUriString(): String = Uri.fromFile(this).toString()
+
 object Imagens {
 
     private val cache = object : LruCache<String, Bitmap>(
@@ -25,8 +25,9 @@ object Imagens {
         override fun sizeOf(chave: String, bitmap: Bitmap): Int = bitmap.byteCount / 1024
     }
 
-    /** Bloqueante: chame sempre fora da thread principal. */
-    fun decodificar(caminho: String, larguraPx: Int, alturaPx: Int): Bitmap? {
+
+    fun decodificar(uriOuCaminho: String, larguraPx: Int, alturaPx: Int): Bitmap? {
+        val caminho = uriOuCaminho.paraCaminhoDeArquivo()
         val chave = "$caminho|$larguraPx|$alturaPx"
         cache.get(chave)?.let { return it }
 
@@ -50,21 +51,24 @@ object Imagens {
     }
 }
 
-/** Carrega a foto no ImageView em segundo plano. Tamanho em dp (o da área onde ela aparece). */
+
 fun ImageView.carregarImagem(
     dono: LifecycleOwner,
-    caminho: String,
+    uriOuCaminho: String,
     larguraDp: Int,
     alturaDp: Int
 ) {
     val larguraPx = context.dp(larguraDp)
     val alturaPx = context.dp(alturaDp)
 
+    tag = uriOuCaminho
+    setImageDrawable(null)
+
     dono.lifecycleScope.launch {
         val bitmap = withContext(Dispatchers.IO) {
-            Imagens.decodificar(caminho, larguraPx, alturaPx)
+            Imagens.decodificar(uriOuCaminho, larguraPx, alturaPx)
         }
 
-        if (bitmap != null) setImageBitmap(bitmap)
+        if (bitmap != null && tag == uriOuCaminho) setImageBitmap(bitmap)
     }
 }

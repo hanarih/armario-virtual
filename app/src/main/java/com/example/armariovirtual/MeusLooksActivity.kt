@@ -19,6 +19,7 @@ import android.widget.ImageView
 import java.io.File
 
 import androidx.core.content.ContextCompat
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class MeusLooksActivity : AppCompatActivity() {
 
@@ -86,9 +87,9 @@ class MeusLooksActivity : AppCompatActivity() {
 
             if (looksFiltrados.isEmpty()) {
                 textoSemLooks.text = if (mostrarApenasFavoritos) {
-                    "Você ainda não favoritou nenhum look."
+                    getString(R.string.my_looks_empty_fav)
                 } else {
-                    "Você ainda não salvou nenhum look."
+                    getString(R.string.my_looks_empty)
                 }
 
                 textoSemLooks.visibility = View.VISIBLE
@@ -135,7 +136,8 @@ class MeusLooksActivity : AppCompatActivity() {
 
                     imagem.carregarImagem(this@MeusLooksActivity, roupa.caminhoImagem, 64, 80)
 
-                    imagem.contentDescription = roupa.nome
+                    imagem.contentDescription =
+                        Tipo.CATEGORIA.rotulo(this@MeusLooksActivity, roupa.nome)
 
                     linhaImagens.addView(imagem)
                 }
@@ -153,23 +155,30 @@ class MeusLooksActivity : AppCompatActivity() {
 
                 card.findViewById<TextView>(R.id.nomeLookItem).text = look.nome
                 card.findViewById<TextView>(R.id.dataLookItem).text =
-                    "Salvo em: ${look.dataCriacao}"
+                    getString(R.string.saved_on, look.dataCriacao)
                 card.findViewById<TextView>(R.id.analiseLookItem).setMarkdown(look.analise)
 
                 card.findViewById<Button>(R.id.btnExcluirLookItem).setOnClickListener {
-                    lifecycleScope.launch {
-                        withContext(Dispatchers.IO) {
-                            banco.lookDao().excluir(look)
+                    MaterialAlertDialogBuilder(this@MeusLooksActivity)
+                        .setTitle(getString(R.string.look_delete))
+                        .setMessage(getString(R.string.delete_look_message))
+                        .setNegativeButton(getString(R.string.action_cancel), null)
+                        .setPositiveButton(getString(R.string.action_delete)) { _, _ ->
+                            lifecycleScope.launch {
+                                withContext(Dispatchers.IO) {
+                                    banco.lookDao().excluir(look)
+                                }
+
+                                Toast.makeText(
+                                    this@MeusLooksActivity,
+                                    getString(R.string.look_deleted),
+                                    Toast.LENGTH_SHORT
+                                ).show()
+
+                                carregarLooks()
+                            }
                         }
-
-                        Toast.makeText(
-                            this@MeusLooksActivity,
-                            "Look excluído!",
-                            Toast.LENGTH_SHORT
-                        ).show()
-
-                        carregarLooks()
-                    }
+                        .show()
                 }
 
                 listaLooks.addView(card)

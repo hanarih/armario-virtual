@@ -1,3 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Armário Virtual</string>
+    <string name="app_name">Virtual Wardrobe</string>
+    <string name="action_back">Back</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_share">Share</string>
+    <string name="action_take_photo">Take photo</string>
+    <string name="action_gallery">Gallery</string>
+    <string name="gemini_analysis">Gemini analysis</string>
+    <string name="label_category">Category</string>
+    <string name="label_color">Color</string>
+    <string name="label_style">Style</string>
+    <string name="item_color">Color: %1$s</string>
+    <string name="item_style">Style: %1$s</string>
+    <string name="filter_all">All</string>
+    <string name="saved_on">Saved on: %1$s</string>
+    <string name="cd_piece_photo">Photo of the piece</string>
+    <string name="cd_item_photo">Photo of the clothing</string>
+    <string name="cd_selected_photo">Photo of the selected clothing</string>
+    <string name="cd_look_photo">Photo of the full look</string>
+    <string name="photo_not_taken">The photo was not taken.</string>
+    <string name="err_open_image">Could not open the image.</string>
+    <string name="err_open_camera">Error opening the camera: %1$s</string>
+    <string name="err_load_photo">Could not load one of the photos.</string>
+    <string name="gemini_no_analysis">Gemini did not return an analysis.</string>
+    <string name="gemini_no_evaluation">Gemini did not return an evaluation.</string>
+    <string name="gemini_no_suggestion">Gemini did not return a suggestion.</string>
+    <string name="analyzing_look">Analyzing your look...</string>
+    <string name="home_tagline">Your smart wardrobe</string>
+    <string name="home_hero_label">NEW PIECE</string>
+    <string name="home_hero_title">Add a piece to your wardrobe</string>
+    <string name="home_hero_desc">Take a photo or pick one from the gallery and AI identifies the category, color and style.</string>
+    <string name="home_add_button">Add clothing</string>
+    <string name="home_explore">Explore</string>
+    <string name="home_wardrobe_desc">View and filter your pieces</string>
+    <string name="home_make_desc">Combine pieces and get an analysis</string>
+    <string name="home_looks_desc">Saved and favorite looks</string>
+    <string name="home_occasion_title">By Occasion</string>
+    <string name="home_occasion_desc">Suggestions for every moment</string>
+    <string name="home_rate_desc">Send a photo and find out what can be improved</string>
+    <string name="register_title_new">Add clothing</string>
+    <string name="register_title_edit">Edit clothing</string>
+    <string name="register_analyze">Analyze clothing</string>
+    <string name="register_save_wardrobe">Save to wardrobe</string>
+    <string name="register_save_changes">Save changes</string>
+    <string name="register_placeholder">The clothing analysis will appear here.</string>
+    <string name="register_photo_selected">Photo selected! Now tap Analyze clothing.</string>
+    <string name="register_photo_taken">Photo taken! Now tap Analyze clothing.</string>
+    <string name="register_analyze_before_save">Analyze a piece of clothing before saving.</string>
+    <string name="register_saving">Saving piece to your wardrobe...</string>
+    <string name="register_saved_msg">Piece saved to your wardrobe!</string>
+    <string name="register_edit_data">Piece details</string>
+    <string name="delete_look_message">This look will be removed from your saved looks. Do you want to continue?</string>
+    <string name="register_subtitle">Choose a piece of clothing to analyze</string>
+    <string name="register_analyzing">Analyzing your clothing...</string>
+    <string name="register_choose_photo_first">Choose a photo first.</string>
+    <string name="register_updated">Piece updated!</string>
+    <string name="register_err_save">Error saving the piece: %1$s</string>
+    <string name="register_err_analyze">Error analyzing the clothing: %1$s</string>
+    <string name="wardrobe_title">My Wardrobe</string>
+    <string name="wardrobe_subtitle">Your saved clothes</string>
+    <string name="wardrobe_count">%1$d of %2$d pieces</string>
+    <string name="wardrobe_empty">Your wardrobe is still empty.</string>
+    <string name="wardrobe_none_found">No clothing found.</string>
+    <string name="details_item_title">Clothing details</string>
+    <string name="detail_not_found">Piece not found.</string>
+    <string name="detail_analysis_unavailable">Analysis not available.</string>
+    <string name="delete_item_title">Delete piece</string>
+    <string name="delete_item_message">This piece will be removed from your wardrobe. Do you want to continue?</string>
+    <string name="item_deleted">Piece deleted.</string>
+    <string name="share_chooser">Share via</string>
+    <string name="share_item_subject">Piece from my Virtual Wardrobe</string>
+    <string name="share_item_text">My piece: %1$s\nColor: %2$s\nStyle: %3$s</string>
+    <string name="make_look_title">Make a Look</string>
+    <string name="make_look_subtitle">Choose pieces from your wardrobe to put together an outfit.</string>
+    <string name="make_look_select">Select your clothes</string>
+    <string name="make_look_empty">No clothes in your wardrobe yet.</string>
+    <string name="make_look_analyze">Analyze my look</string>
+    <string name="make_look_select_one">Select at least one piece of clothing.</string>
+    <string name="make_look_err">Error analyzing the look: %1$s</string>
+    <string name="make_look_name_hint">E.g.: Casual look, College...</string>
+    <string name="make_look_name_title">Look name</string>
+    <string name="make_look_name_message">Type a name to save your look:</string>
+    <string name="make_look_name_empty">Type a name for the look.</string>
+    <string name="make_look_saved">Look saved successfully!</string>
+    <string name="make_look_save_err">Error saving: %1$s</string>
+    <string name="my_looks_title">My Looks</string>
+    <string name="filter_all_looks">All</string>
+    <string name="filter_favorites">Favorites</string>
+    <string name="my_looks_empty">You haven\'t saved any look yet.</string>
+    <string name="my_looks_empty_fav">You haven\'t favorited any look yet.</string>
+    <string name="look_deleted">Look deleted!</string>
+    <string name="look_delete">Delete look</string>
+    <string name="look_save">Save look</string>
+    <string name="details_look_title">Look details</string>
+    <string name="details_look_pieces">Pieces in this look</string>
+    <string name="look_name_placeholder">Look name</string>
+    <string name="look_edit_name">Edit name</string>
+    <string name="look_edit_name_title">Edit look name</string>
+    <string name="look_new_name_hint">Type the new name</string>
+    <string name="look_name_updated">Name updated!</string>
+    <string name="look_add_favorite">Add to favorites</string>
+    <string name="look_remove_favorite">Remove from favorites</string>
+    <string name="look_favorited">Look added to favorites!</string>
+    <string name="look_unfavorited">Look removed from favorites!</string>
+    <string name="look_not_found">Look not found.</string>
+    <string name="err_load_look">Error loading look: %1$s</string>
+    <string name="share_look_text">Look: %1$s\nSaved on: %2$s\n\n%3$s</string>
+    <string name="occasion_title">Looks by Occasion</string>
+    <string name="occasion_subtitle">Discover ideal outfits for every moment.</string>
+    <string name="occasion_question">What is the occasion?</string>
+    <string name="occasion_generate">Generate my look</string>
+    <string name="occasion_creating">Creating your look...</string>
+    <string name="occasion_err">Error generating look: %1$s</string>
+    <string name="rate_title">Rate my Look</string>
+    <string name="rate_button">Rate my look</string>
+    <string name="rate_subtitle">Find out what works in your outfit and how to make it even better.</string>
+    <string name="rate_photo_taken">Photo taken! You can now rate your look.</string>
+    <string name="rate_photo_selected">Photo selected! You can now rate your look.</string>
+    <string name="rate_choose_first">Choose or take a photo of your look first.</string>
+    <string name="rate_err">Error rating the look: %1$s</string>
+    <string-array name="categoria_rotulos">
+        <item>T-shirts</item>
+        <item>Shirts</item>
+        <item>Pants</item>
+        <item>Bermuda shorts</item>
+        <item>Shorts</item>
+        <item>Skirts</item>
+        <item>Dresses</item>
+        <item>Coats</item>
+        <item>Jackets</item>
+        <item>Sneakers</item>
+        <item>Shoes</item>
+        <item>Accessories</item>
+        <item>Others</item>
+    </string-array>
+    <string-array name="cor_rotulos">
+        <item>Black</item>
+        <item>White</item>
+        <item>Gray</item>
+        <item>Red</item>
+        <item>Blue</item>
+        <item>Green</item>
+        <item>Yellow</item>
+        <item>Pink</item>
+        <item>Purple</item>
+        <item>Brown</item>
+        <item>Beige</item>
+        <item>Orange</item>
+        <item>Multicolor</item>
+        <item>Other</item>
+    </string-array>
+    <string-array name="estilo_rotulos">
+        <item>Casual</item>
+        <item>Business</item>
+        <item>Sporty</item>
+        <item>Elegant</item>
+        <item>Streetwear</item>
+        <item>Gothic</item>
+        <item>Alternative</item>
+        <item>Formal</item>
+        <item>Other</item>
+    </string-array>
+    <string-array name="ocasiao_rotulos">
+        <item>College</item>
+        <item>Work</item>
+        <item>Date</item>
+        <item>Party</item>
+        <item>Outing</item>
+        <item>Gym</item>
+    </string-array>
 </resources>

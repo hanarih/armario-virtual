@@ -1,38 +1,153 @@
-
 package com.example.armariovirtual
 
+import android.content.Intent
 import android.os.Bundle
-import android.graphics.BitmapFactory
+import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
+import androidx.room.Room
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
 
+/** Detalhes de uma peça: editar, compartilhar (Intent implícita) e excluir. */
 class DetalhesRoupaActivity : AppCompatActivity() {
+
+    private lateinit var banco: ArmarioDatabase
+
+    private var roupaId = -1
+    private var roupaAtual: Roupa? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_detalhes_roupa)
         configurarToolbar()
 
-        val imagem = findViewById<ImageView>(R.id.imagemDetalhes)
-        val nome = findViewById<TextView>(R.id.nomeDetalhes)
-        val cor = findViewById<TextView>(R.id.corDetalhes)
-        val estilo = findViewById<TextView>(R.id.estiloDetalhes)
-        val analise = findViewById<TextView>(R.id.analiseDetalhes)
+        banco = Room.databaseBuilder(
+            applicationContext,
+            ArmarioDatabase::class.java,
+            "armario_db"
+        )
+            .addMigrations(
+                ArmarioDatabase.MIGRATION_1_2,
+                ArmarioDatabase.MIGRATION_2_3
+            )
+            .build()
 
-        val caminhoImagem = intent.getStringExtra("caminhoImagem")
-        val categoria = intent.getStringExtra("categoria")
-        val corRoupa = intent.getStringExtra("cor")
-        val estiloRoupa = intent.getStringExtra("estilo")
-        val analiseGemini = intent.getStringExtra("analise")
+        roupaId = intent.getIntExtra("roupa_id", -1)
 
-        if (caminhoImagem != null) {
-            imagem.carregarImagem(this, caminhoImagem, 360, 320)
+        if (roupaId == -1) {
+            finish()
+            return
         }
 
-        nome.text = categoria ?: "Roupa"
-        cor.text = "Cor: ${corRoupa ?: "Não identificada"}"
-        estilo.text = "Estilo: ${estiloRoupa ?: "Não identificado"}"
-        analise.setMarkdown(analiseGemini ?: "Análise não disponível.")
+        // Intent explícita: abre o CadastroActivity em modo edição
+        findViewById<Button>(R.id.btnEditarRoupa).setOnClickListener {
+            val intent = Intent(this, CadastroActivity::class.java)
+            intent.putExtra("roupa_id", roupaId)
+            startActivity(intent)
+        }
+
+        findViewById<Button>(R.id.btnCompartilharRoupa).setOnClickListener {
+            roupaAtual?.let { compartilhar(it) }
+        }
+
+        findViewById<Button>(R.id.btnExcluirRoupa).setOnClickListener {
+            roupaAtual?.let { confirmarExclusao(it) }
+        }
+    }
+
+    // recarrega ao voltar da edição
+    override fun onResume() {
+        super.onResume()
+        carregar()
+    }
+
+    private fun carregar() {
+        lifecycleScope.launch {
+            val roupa = banco.roupaDao().buscarPorId(roupaId)
+
+            if (roupa == null) {
+                // foi excluída: não há mais o que mostrar
+                finish()
+                return@launch
+            }
+
+            roupaAtual = roupa
+
+            findViewById<TextView>(R.id.nomeDetalhes).text =
+                Tipo.CATEGORIA.rotulo(this@DetalhesRoupaActivity, roupa.nome)
+
+            findViewById<TextView>(R.id.corDetalhes).text = getString(
+                R.string.item_color, Tipo.COR.rotulo(this@DetalhesRoupaActivity, roupa.cor)
+            )
+
+            findViewById<TextView>(R.id.estiloDetalhes).text = getString(
+                R.string.item_style, Tipo.ESTILO.rotulo(this@DetalhesRoupaActivity, roupa.estilo)
+            )
+
+            findViewById<TextView>(R.id.analiseDetalhes).setMarkdown(
+                roupa.analise.ifBlank { getString(R.string.detail_analysis_unavailable) }
+            )
+
+            findViewById<ImageView>(R.id.imagemDetalhes)
+                .carregarImagem(this@DetalhesRoupaActivity, roupa.caminhoImagem, 360, 320)
+        }
+    }
+
+    /**
+     * Intent IMPLÍCITA: ACTION_SEND + tipo text/plain.
+     * O Android mostra os apps que sabem receber texto (WhatsApp, e-mail, etc.).
+     */
+    private fun compartilhar(roupa: Roupa) {
+        val analise = formatarMarkdown(roupa.analise, 0).toString()
+
+        var texto = getString(
+            R.string.share_item_text,
+            Tipo.CATEGORIA.rotulo(this, roupa.nome),
+            Tipo.COR.rotulo(this, roupa.cor),
+            Tipo.ESTILO.rotulo(this, roupa.estilo)
+        )
+
+        if (analise.isNotBlank()) texto += "\n\n$analise"
+
+        val intent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, getString(R.string.share_item_subject))
+            putExtra(Intent.EXTRA_TEXT, texto)
+        }
+
+        startActivity(Intent.createChooser(intent, getString(R.string.share_chooser)))
+    }
+
+    private fun confirmarExclusao(roupa: Roupa) {
+        MaterialAlertDialogBuilder(this)
+            .setTitle(getString(R.string.delete_item_title))
+            .setMessage(getString(R.string.delete_item_message))
+            .setNegativeButton(getString(R.string.action_cancel), null)
+            .setPositiveButton(getString(R.string.action_delete)) { _, _ ->
+                lifecycleScope.launch {
+                    banco.roupaDao().excluir(roupa)
+
+                    // apaga também o arquivo da foto
+                    withContext(Dispatchers.IO) {
+                        File(roupa.caminhoImagem.paraCaminhoDeArquivo()).delete()
+                    }
+
+                    Toast.makeText(
+                        this@DetalhesRoupaActivity,
+                        getString(R.string.item_deleted),
+                        Toast.LENGTH_SHORT
+                    ).show()
+
+                    finish()
+                }
+            }
+            .show()
     }
 }

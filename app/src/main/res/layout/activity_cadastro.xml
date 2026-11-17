@@ -12,9 +12,9 @@
         style="@style/Widget.ArmarioVirtual.Toolbar"
         android:layout_width="match_parent"
         android:layout_height="?attr/actionBarSize"
-        app:navigationContentDescription="Voltar"
+        app:navigationContentDescription="@string/action_back"
         app:navigationIcon="?attr/homeAsUpIndicator"
-        app:title="Adicionar roupa" />
+        app:title="@string/register_title_new" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -36,7 +36,7 @@
                 android:id="@+id/subtitulo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Escolha uma roupa para analisar"
+                android:text="@string/register_subtitle"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:textColor="?attr/colorOnSurfaceVariant" />
 
@@ -50,11 +50,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="260dp"
                     android:background="@color/app_placeholder"
-                    android:contentDescription="Foto da roupa selecionada"
+                    android:contentDescription="@string/cd_selected_photo"
                     android:scaleType="centerInside" />
             </com.google.android.material.card.MaterialCardView>
 
             <LinearLayout
+                android:id="@+id/linhaFotos"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
@@ -67,7 +68,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="6dp"
                     android:layout_weight="1"
-                    android:text="Tirar foto"
+                    android:text="@string/action_take_photo"
                     app:icon="@drawable/ic_camera" />
 
                 <Button
@@ -77,7 +78,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp"
                     android:layout_weight="1"
-                    android:text="Galeria"
+                    android:text="@string/action_gallery"
                     app:icon="@drawable/ic_image" />
             </LinearLayout>
 
@@ -86,8 +87,79 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:text="Analisar roupa"
+                android:text="@string/register_analyze"
                 app:icon="@drawable/ic_auto_awesome" />
+
+            <LinearLayout
+                android:id="@+id/blocoEdicao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/register_edit_data"
+                    android:textAppearance="?attr/textAppearanceTitleMedium"
+                    android:textColor="?attr/colorOnSurface"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/label_category"
+                    android:textAppearance="?attr/textAppearanceLabelLarge"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                <Spinner
+                    android:id="@+id/spCategoria"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_spinner"
+                    android:paddingEnd="36dp"
+                    android:popupBackground="@drawable/bg_popup" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/label_color"
+                    android:textAppearance="?attr/textAppearanceLabelLarge"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                <Spinner
+                    android:id="@+id/spCor"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_spinner"
+                    android:paddingEnd="36dp"
+                    android:popupBackground="@drawable/bg_popup" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/label_style"
+                    android:textAppearance="?attr/textAppearanceLabelLarge"
+                    android:textColor="?attr/colorOnSurfaceVariant" />
+
+                <Spinner
+                    android:id="@+id/spEstilo"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_spinner"
+                    android:paddingEnd="36dp"
+                    android:popupBackground="@drawable/bg_popup" />
+            </LinearLayout>
 
             <Button
                 android:id="@+id/btnSalvar"
@@ -95,7 +167,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Salvar no armário"
+                android:text="@string/register_save_wardrobe"
                 android:visibility="gone" />
 
             <com.google.android.material.card.MaterialCardView
@@ -109,7 +181,7 @@
                     android:layout_height="wrap_content"
                     android:lineSpacingExtra="4dp"
                     android:padding="18dp"
-                    android:text="A análise da roupa aparecerá aqui."
+                    android:text="@string/register_placeholder"
                     android:textAppearance="?attr/textAppearanceBodyMedium"
                     android:textColor="?attr/colorOnSurface"
                     android:textIsSelectable="true" />

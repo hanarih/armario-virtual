@@ -49,10 +49,10 @@ class LooksPorOcasionActivity : AppCompatActivity() {
 
         btnGerar.setOnClickListener {
 
-            val ocasiao = spOcasion.selectedItem.toString()
+            val ocasiao = Tipo.OCASIAO.chaves[spOcasion.selectedItemPosition]
 
             btnGerar.isEnabled = false
-            txtResultado.text = "Criando seu look..."
+            txtResultado.text = getString(R.string.occasion_creating)
 
             lifecycleScope.launch {
                 try {
@@ -109,16 +109,17 @@ class LooksPorOcasionActivity : AppCompatActivity() {
 
     Seja objetivo, evite repetir informações e priorize a qualidade
     da combinação em vez da quantidade de peças.
+    Responda em ${idiomaDaResposta()}, traduzindo também os títulos das seções.
 """.trimIndent()
 
                     val resultado = model.generateContent(prompt)
 
                     txtResultado.setMarkdown(
-                        resultado.text ?: "O Gemini não retornou uma sugestão."
+                        resultado.text ?: getString(R.string.gemini_no_suggestion)
                     )
 
                 } catch (e: Exception) {
-                    txtResultado.text = "Erro ao gerar look: ${e.message}"
+                    txtResultado.text = getString(R.string.occasion_err, e.message)
                 } finally {
                     btnGerar.isEnabled = true
                 }
@@ -127,19 +128,10 @@ class LooksPorOcasionActivity : AppCompatActivity() {
 
         spOcasion = findViewById(R.id.spOcasion)
 
-        val ocasioes = arrayOf(
-            "Faculdade",
-            "Trabalho",
-            "Encontro",
-            "Festa",
-            "Passeio",
-            "Academia"
-        )
-
         val adapter = ArrayAdapter(
             this,
             R.layout.item_spinner,
-            ocasioes
+            Tipo.OCASIAO.rotulos(this)
         )
 
         adapter.setDropDownViewResource(

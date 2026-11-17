@@ -1,6 +1,7 @@
 
 package com.example.armariovirtual
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
@@ -36,21 +37,41 @@ class DetalhesLookActivity : AppCompatActivity() {
         val btnEditarNome = findViewById<Button>(R.id.btnEditarNome)
         val btnFavorito = findViewById<Button>(R.id.btnFavorito)
 
+        // Intent IMPLÍCITA: ACTION_SEND + text/plain abre o seletor de apps (WhatsApp, e-mail...)
+        findViewById<Button>(R.id.btnCompartilharLook).setOnClickListener {
+            val look = lookAtual ?: return@setOnClickListener
+
+            val texto = getString(
+                R.string.share_look_text,
+                look.nome,
+                look.dataCriacao,
+                formatarMarkdown(look.analise, 0).toString()
+            )
+
+            val intent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_SUBJECT, look.nome)
+                putExtra(Intent.EXTRA_TEXT, texto)
+            }
+
+            startActivity(Intent.createChooser(intent, getString(R.string.share_chooser)))
+        }
+
         btnEditarNome.setOnClickListener {
             val look = lookAtual ?: return@setOnClickListener
 
             val campo = android.widget.EditText(this)
             campo.setText(look.nome)
-            campo.hint = "Digite o novo nome"
+            campo.hint = getString(R.string.look_new_name_hint)
 
             val container = android.widget.FrameLayout(this)
             container.setPadding(dp(24), dp(8), dp(24), 0)
             container.addView(campo)
 
             MaterialAlertDialogBuilder(this)
-                .setTitle("Editar nome do look")
+                .setTitle(getString(R.string.look_edit_name_title))
                 .setView(container)
-                .setPositiveButton("Salvar") { _, _ ->
+                .setPositiveButton(getString(R.string.action_save)) { _, _ ->
                     val novoNome = campo.text.toString().trim()
 
                     if (novoNome.isNotEmpty()) {
@@ -66,13 +87,13 @@ class DetalhesLookActivity : AppCompatActivity() {
 
                             Toast.makeText(
                                 this@DetalhesLookActivity,
-                                "Nome atualizado!",
+                                getString(R.string.look_name_updated),
                                 Toast.LENGTH_SHORT
                             ).show()
                         }
                     }
                 }
-                .setNegativeButton("Cancelar", null)
+                .setNegativeButton(getString(R.string.action_cancel), null)
                 .show()
         }
 
@@ -92,14 +113,14 @@ class DetalhesLookActivity : AppCompatActivity() {
                 lookAtual = look.copy(favorito = novoFavorito)
 
                 btnFavorito.text = if (novoFavorito) {
-                    "Remover dos favoritos"
+                    getString(R.string.look_remove_favorite)
                 } else {
-                    "Adicionar aos favoritos"
+                    getString(R.string.look_add_favorite)
                 }
 
                 Toast.makeText(
                     this@DetalhesLookActivity,
-                    if (novoFavorito) "Look favoritado!" else "Look removido dos favoritos!",
+                    if (novoFavorito) getString(R.string.look_favorited) else getString(R.string.look_unfavorited),
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -119,7 +140,7 @@ class DetalhesLookActivity : AppCompatActivity() {
         val idLook = intent.getIntExtra("look_id", -1)
 
         if (idLook == -1) {
-            Toast.makeText(this, "Look não encontrado.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.look_not_found), Toast.LENGTH_SHORT).show()
             finish()
             return
         }
@@ -142,7 +163,7 @@ class DetalhesLookActivity : AppCompatActivity() {
                 if (look == null) {
                     Toast.makeText(
                         this@DetalhesLookActivity,
-                        "Look não encontrado.",
+                        getString(R.string.look_not_found),
                         Toast.LENGTH_SHORT
                     ).show()
                     finish()
@@ -152,13 +173,13 @@ class DetalhesLookActivity : AppCompatActivity() {
                 lookAtual = look
 
                 btnFavorito.text = if (look.favorito) {
-                    "Remover dos favoritos"
+                    getString(R.string.look_remove_favorite)
                 } else {
-                    "Adicionar aos favoritos"
+                    getString(R.string.look_add_favorite)
                 }
 
                 nome.text = look.nome
-                data.text = "Salvo em: ${look.dataCriacao}"
+                data.text = getString(R.string.saved_on, look.dataCriacao)
                 analise.setMarkdown(look.analise)
 
                 val ids = look.roupas.split(",")
@@ -169,7 +190,7 @@ class DetalhesLookActivity : AppCompatActivity() {
                 }
 
                 for (roupa in roupasDoLook) {
-                    val arquivo = File(roupa.caminhoImagem)
+                    val arquivo = File(roupa.caminhoImagem.paraCaminhoDeArquivo())
 
                     if (arquivo.exists()) {
                         // visual definido em res/layout/item_peca_detalhe.xml
@@ -186,9 +207,11 @@ class DetalhesLookActivity : AppCompatActivity() {
                             360,
                             240
                         )
-                        imagem.contentDescription = roupa.nome
+                        imagem.contentDescription =
+                            Tipo.CATEGORIA.rotulo(this@DetalhesLookActivity, roupa.nome)
 
-                        item.findViewById<TextView>(R.id.nomePecaDetalhe).text = roupa.nome
+                        item.findViewById<TextView>(R.id.nomePecaDetalhe).text =
+                            Tipo.CATEGORIA.rotulo(this@DetalhesLookActivity, roupa.nome)
 
                         imagens.addView(item)
                     }
@@ -197,7 +220,7 @@ class DetalhesLookActivity : AppCompatActivity() {
             } catch (e: Exception) {
                 Toast.makeText(
                     this@DetalhesLookActivity,
-                    "Erro ao carregar look: ${e.message}",
+                    getString(R.string.err_load_look, e.message),
                     Toast.LENGTH_LONG
                 ).show()
             }

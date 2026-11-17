@@ -15,7 +15,7 @@
             android:layout_width="match_parent"
             android:layout_height="240dp"
             android:background="@color/app_placeholder"
-            android:contentDescription="Foto da peça"
+            android:contentDescription="@string/cd_piece_photo"
             android:scaleType="centerCrop" />
 
         <TextView

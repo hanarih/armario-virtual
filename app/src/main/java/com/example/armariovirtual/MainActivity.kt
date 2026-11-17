@@ -8,26 +8,16 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
-import com.google.firebase.Firebase
-import com.google.firebase.initialize
-import com.google.firebase.appcheck.appCheck
-import com.google.firebase.appcheck.debug.DebugAppCheckProviderFactory
 
 class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        Firebase.initialize(context = this)
-
-        Firebase.appCheck.installAppCheckProviderFactory(
-            DebugAppCheckProviderFactory.getInstance()
-        )
-
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
 
-        abrirAoClicar(R.id.btnAdicionarRoupa, AdicionarRoupaActivity::class.java)
+        abrirAoClicar(R.id.btnAdicionarRoupa, CadastroActivity::class.java)
         abrirAoClicar(R.id.btnVerArmario, ArmarioActivity::class.java)
         abrirAoClicar(R.id.btnMontarLook, MontarLookActivity::class.java)
         abrirAoClicar(R.id.btnMeusLooks, MeusLooksActivity::class.java)
