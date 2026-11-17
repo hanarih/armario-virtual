@@ -1,4 +1,9 @@
-package com.example.armariovirtual
+package com.example.armariovirtual.adapter
+
+import com.example.armariovirtual.R
+import com.example.armariovirtual.model.Roupa
+import com.example.armariovirtual.model.Tipo
+import com.example.armariovirtual.util.carregarImagem
 
 import android.view.LayoutInflater
 import android.view.View

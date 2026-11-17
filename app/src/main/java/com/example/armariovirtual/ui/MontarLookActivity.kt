@@ -1,7 +1,19 @@
-package com.example.armariovirtual
+package com.example.armariovirtual.ui
+
+import com.example.armariovirtual.R
+import com.example.armariovirtual.data.ArmarioDatabase
+import com.example.armariovirtual.data.GeminiService
+import com.example.armariovirtual.model.Look
+import com.example.armariovirtual.model.Roupa
+import com.example.armariovirtual.model.Tipo
+import com.example.armariovirtual.util.carregarImagem
+import com.example.armariovirtual.util.configurarToolbar
+import com.example.armariovirtual.util.dp
+import com.example.armariovirtual.util.limitarTamanho
+import com.example.armariovirtual.util.paraCaminhoDeArquivo
+import com.example.armariovirtual.util.setMarkdown
 
 import android.os.Bundle
-import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.view.View
 import android.widget.CheckBox
@@ -11,13 +23,8 @@ import android.widget.TextView
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import androidx.room.Room
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.firebase.Firebase
-import com.google.firebase.ai.ai
-import com.google.firebase.ai.type.GenerativeBackend
-import com.google.firebase.ai.type.content
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -53,16 +60,7 @@ class MontarLookActivity : AppCompatActivity() {
             salvarLook()
         }
 
-        banco = Room.databaseBuilder(
-            applicationContext,
-            ArmarioDatabase::class.java,
-            "armario_db"
-        )
-            .addMigrations(
-                ArmarioDatabase.MIGRATION_1_2,
-                ArmarioDatabase.MIGRATION_2_3
-            )
-            .build()
+        banco = ArmarioDatabase.getInstance(this)
 
         carregarRoupas()
 
@@ -142,80 +140,11 @@ class MontarLookActivity : AppCompatActivity() {
                             getString(R.string.err_load_photo)
                         )
 
-                        if (maxOf(bitmap.width, bitmap.height) > 1024) {
-                            val proporcao = 1024f /
-                                    maxOf(bitmap.width, bitmap.height)
-
-                            Bitmap.createScaledBitmap(
-                                bitmap,
-                                (bitmap.width * proporcao).toInt(),
-                                (bitmap.height * proporcao).toInt(),
-                                true
-                            )
-                        } else {
-                            bitmap
-                        }
+                        bitmap.limitarTamanho()
                     }
                 }
 
-                val model = Firebase.ai(
-                    backend = GenerativeBackend.googleAI()
-                ).generativeModel("gemini-3.5-flash-lite")
-
-                val prompt = """
-                    Você é um consultor de moda.
-
-                    Analise todas as peças de roupa enviadas nas imagens
-                    como se fossem partes de um único look.
-
-                    Avalie os seguintes pontos:
-
-                    1. Harmonia das cores.
-                    2. Combinação entre as peças.
-                    3. Coerência dos estilos.
-                    4. Se as peças combinam entre si.
-                    5. Sugestões de acessórios.
-                    6. O que poderia melhorar no visual.
-
-                    Organize sua resposta neste formato:
-
-                    AVALIAÇÃO DO LOOK:
-                    [avaliação geral]
-
-                    HARMONIA DAS CORES:
-                    [análise das cores]
-
-                    COMBINAÇÃO DAS PEÇAS:
-                    [análise da combinação]
-
-                    PONTOS POSITIVOS:
-                    [o que ficou bom]
-
-                    O QUE PODE MELHORAR:
-                    [sugestões de melhoria]
-
-                    ACESSÓRIOS RECOMENDADOS:
-                    [sugestões de acessórios]
-
-                    NOTA DO LOOK:
-                    [nota de 0 a 10 e justificativa]
-
-                    Seja sincero, detalhado e construtivo.
-                    Não invente características que não aparecem nas fotos.
-                    Responda em ${idiomaDaResposta()}, traduzindo também os títulos das seções.
-                """.trimIndent()
-
-                val resposta = model.generateContent(
-                    content {
-                        imagens.forEach { bitmap ->
-                            image(bitmap)
-                        }
-
-                        text(prompt)
-                    }
-                )
-
-                val texto = resposta.text.orEmpty()
+                val texto = GeminiService.avaliarCombinacao(imagens)
 
                 if (texto.isBlank()) {
                     resultadoLook.text = getString(R.string.gemini_no_analysis)
@@ -235,7 +164,6 @@ class MontarLookActivity : AppCompatActivity() {
             }
         }
     }
-
 
     private fun salvarLook() {
         val analise = analiseAtual ?: return

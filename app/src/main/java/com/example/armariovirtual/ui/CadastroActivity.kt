@@ -1,6 +1,17 @@
-package com.example.armariovirtual
+package com.example.armariovirtual.ui
 
-import android.graphics.Bitmap
+import com.example.armariovirtual.R
+import com.example.armariovirtual.data.ArmarioDatabase
+import com.example.armariovirtual.data.GeminiService
+import com.example.armariovirtual.model.Roupa
+import com.example.armariovirtual.model.Tipo
+import com.example.armariovirtual.util.carregarImagem
+import com.example.armariovirtual.util.configurarToolbar
+import com.example.armariovirtual.util.limitarTamanho
+import com.example.armariovirtual.util.paraCaminhoDeArquivo
+import com.example.armariovirtual.util.paraUriString
+import com.example.armariovirtual.util.setMarkdown
+
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.os.Bundle
@@ -15,14 +26,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
-import androidx.room.Room
 import com.google.android.material.appbar.MaterialToolbar
-
-import com.google.firebase.Firebase
-import com.google.firebase.initialize
-import com.google.firebase.ai.ai
-import com.google.firebase.ai.type.GenerativeBackend
-import com.google.firebase.ai.type.content
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -76,18 +80,7 @@ class CadastroActivity : AppCompatActivity() {
         setContentView(R.layout.activity_cadastro)
         configurarToolbar()
 
-        Firebase.initialize(context = this)
-
-        banco = Room.databaseBuilder(
-            applicationContext,
-            ArmarioDatabase::class.java,
-            "armario_db"
-        )
-            .addMigrations(
-                ArmarioDatabase.MIGRATION_1_2,
-                ArmarioDatabase.MIGRATION_2_3
-            )
-            .build()
+        banco = ArmarioDatabase.getInstance(this)
 
         imagem = findViewById(R.id.imagemRoupa)
         btnAnalisar = findViewById(R.id.btnAnalisar)
@@ -268,66 +261,7 @@ class CadastroActivity : AppCompatActivity() {
                     }
                 } ?: throw Exception(getString(R.string.err_open_image))
 
-                val bitmapFinal = if (maxOf(bitmap.width, bitmap.height) > 1024) {
-                    val proporcao = 1024f / maxOf(bitmap.width, bitmap.height)
-
-                    Bitmap.createScaledBitmap(
-                        bitmap,
-                        (bitmap.width * proporcao).toInt(),
-                        (bitmap.height * proporcao).toInt(),
-                        true
-                    )
-                } else {
-                    bitmap
-                }
-
-                val model = Firebase.ai(
-                    backend = GenerativeBackend.googleAI()
-                ).generativeModel("gemini-3.5-flash-lite")
-
-                val prompt = """
-                    Analise a roupa da imagem e classifique usando as opções abaixo.
-
-                    Responda obrigatoriamente neste formato:
-
-                    Categoria: [uma opção da lista]
-                    Cor: [uma opção da lista]
-                    Estilo: [uma opção da lista]
-
-                    CATEGORIAS:
-                    ${Tipo.CATEGORIA.chaves.joinToString(", ")}.
-
-                    CORES:
-                    ${Tipo.COR.chaves.joinToString(", ")}.
-
-                    ESTILOS:
-                    ${Tipo.ESTILO.chaves.joinToString(", ")}.
-
-                    Escolha somente uma opção de cada lista.
-                    Não invente novas categorias, cores ou estilos.
-                    Escreva as três linhas de classificação exatamente como acima, em português.
-
-                    Depois da classificação, apresente também:
-
-                    Sugestões de combinações:
-                    [sugestões de roupas que combinam]
-
-                    Acessórios:
-                    [acessórios que combinam com a peça]
-
-                    O que pode melhorar:
-                    [sugestões para melhorar o visual]
-
-                    Escreva essas três seções finais em ${idiomaDaResposta()}, traduzindo também os títulos delas.
-                """.trimIndent()
-
-                val resultado = model.generateContent(
-                    content {
-                        image(bitmapFinal)
-                        text(prompt)
-                    }
-                )
-                val texto = resultado.text.orEmpty()
+                val texto = GeminiService.classificarRoupa(bitmap.limitarTamanho())
 
                 if (texto.isBlank()) {
                     resposta.text = getString(R.string.gemini_no_analysis)

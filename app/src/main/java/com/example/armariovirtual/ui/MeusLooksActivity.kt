@@ -1,5 +1,11 @@
+package com.example.armariovirtual.ui
 
-package com.example.armariovirtual
+import com.example.armariovirtual.R
+import com.example.armariovirtual.data.ArmarioDatabase
+import com.example.armariovirtual.model.Tipo
+import com.example.armariovirtual.util.carregarImagem
+import com.example.armariovirtual.util.configurarToolbar
+import com.example.armariovirtual.util.setMarkdown
 
 import android.os.Bundle
 import android.view.View
@@ -9,14 +15,11 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import androidx.room.Room
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-import android.graphics.BitmapFactory
 import android.widget.ImageView
-import java.io.File
 
 import androidx.core.content.ContextCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -50,17 +53,7 @@ class MeusLooksActivity : AppCompatActivity() {
             carregarLooks()
         }
 
-        banco = Room.databaseBuilder(
-            applicationContext,
-            ArmarioDatabase::class.java,
-            "armario_db"
-        )
-            .addMigrations(
-                ArmarioDatabase.MIGRATION_1_2,
-                ArmarioDatabase.MIGRATION_2_3
-            )
-            .build()
-
+        banco = ArmarioDatabase.getInstance(this)
 
     }
 

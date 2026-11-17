@@ -1,4 +1,14 @@
-package com.example.armariovirtual
+package com.example.armariovirtual.ui
+
+import com.example.armariovirtual.R
+import com.example.armariovirtual.data.ArmarioDatabase
+import com.example.armariovirtual.model.Roupa
+import com.example.armariovirtual.model.Tipo
+import com.example.armariovirtual.util.carregarImagem
+import com.example.armariovirtual.util.configurarToolbar
+import com.example.armariovirtual.util.formatarMarkdown
+import com.example.armariovirtual.util.paraCaminhoDeArquivo
+import com.example.armariovirtual.util.setMarkdown
 
 import android.content.Intent
 import android.os.Bundle
@@ -8,14 +18,13 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
-import androidx.room.Room
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
-/** Detalhes de uma peça: editar, compartilhar (Intent implícita) e excluir. */
+/** Detalhes de uma peça*/
 class DetalhesRoupaActivity : AppCompatActivity() {
 
     private lateinit var banco: ArmarioDatabase
@@ -28,16 +37,7 @@ class DetalhesRoupaActivity : AppCompatActivity() {
         setContentView(R.layout.activity_detalhes_roupa)
         configurarToolbar()
 
-        banco = Room.databaseBuilder(
-            applicationContext,
-            ArmarioDatabase::class.java,
-            "armario_db"
-        )
-            .addMigrations(
-                ArmarioDatabase.MIGRATION_1_2,
-                ArmarioDatabase.MIGRATION_2_3
-            )
-            .build()
+        banco = ArmarioDatabase.getInstance(this)
 
         roupaId = intent.getIntExtra("roupa_id", -1)
 

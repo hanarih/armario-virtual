@@ -1,5 +1,4 @@
-
-package com.example.armariovirtual
+package com.example.armariovirtual.model
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey
@@ -16,4 +15,3 @@ data class Roupa(
     @ColumnInfo(defaultValue = "''")
     val analise: String = ""
 )
-

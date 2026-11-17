@@ -1,20 +1,27 @@
+package com.example.armariovirtual.ui
 
-package com.example.armariovirtual
+import com.example.armariovirtual.R
+import com.example.armariovirtual.data.ArmarioDatabase
+import com.example.armariovirtual.model.Look
+import com.example.armariovirtual.model.Tipo
+import com.example.armariovirtual.util.carregarImagem
+import com.example.armariovirtual.util.configurarToolbar
+import com.example.armariovirtual.util.dp
+import com.example.armariovirtual.util.formatarMarkdown
+import com.example.armariovirtual.util.paraCaminhoDeArquivo
+import com.example.armariovirtual.util.setMarkdown
 
 import android.content.Intent
 import android.os.Bundle
-import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import android.graphics.BitmapFactory
 import java.io.File
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import androidx.lifecycle.lifecycleScope
-import androidx.room.Room
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -126,16 +133,7 @@ class DetalhesLookActivity : AppCompatActivity() {
             }
         }
 
-        banco = Room.databaseBuilder(
-            applicationContext,
-            ArmarioDatabase::class.java,
-            "armario_db"
-        )
-            .addMigrations(
-                ArmarioDatabase.MIGRATION_1_2,
-                ArmarioDatabase.MIGRATION_2_3
-            )
-            .build()
+        banco = ArmarioDatabase.getInstance(this)
 
         val idLook = intent.getIntExtra("look_id", -1)
 

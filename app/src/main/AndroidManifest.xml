@@ -27,7 +27,7 @@
 
         </provider>
         <activity
-            android:name=".MainActivity"
+            android:name=".ui.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -37,33 +37,33 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".CadastroActivity"
+            android:name=".ui.CadastroActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ArmarioActivity"
+            android:name=".ui.ArmarioActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".DetalhesRoupaActivity"
+            android:name=".ui.DetalhesRoupaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".MontarLookActivity"
+            android:name=".ui.MontarLookActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".MeusLooksActivity"
+            android:name=".ui.MeusLooksActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".DetalhesLookActivity"
+            android:name=".ui.DetalhesLookActivity"
             android:exported="false" />
         <activity
-            android:name=".LooksPorOcasionActivity"
+            android:name=".ui.LooksPorOcasionActivity"
             android:exported="false" />
         <activity
-            android:name=".AvaliarLookActivity"
+            android:name=".ui.AvaliarLookActivity"
             android:exported="false" />
     </application>
 

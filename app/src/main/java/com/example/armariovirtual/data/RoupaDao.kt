@@ -1,4 +1,6 @@
-package com.example.armariovirtual
+package com.example.armariovirtual.data
+
+import com.example.armariovirtual.model.Roupa
 
 import androidx.room.Dao
 import androidx.room.Insert

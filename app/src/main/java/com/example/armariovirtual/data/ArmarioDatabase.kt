@@ -1,7 +1,11 @@
+package com.example.armariovirtual.data
 
-package com.example.armariovirtual
+import com.example.armariovirtual.model.Look
+import com.example.armariovirtual.model.Roupa
 
+import android.content.Context
 import androidx.room.Database
+import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
@@ -18,6 +22,24 @@ abstract class ArmarioDatabase : RoomDatabase() {
     abstract fun lookDao(): LookDao
 
     companion object {
+
+        private const val NOME_BANCO = "armario_db"
+
+        @Volatile
+        private var instancia: ArmarioDatabase? = null
+
+
+        fun getInstance(context: Context): ArmarioDatabase =
+            instancia ?: synchronized(this) {
+                instancia ?: Room.databaseBuilder(
+                    context.applicationContext,
+                    ArmarioDatabase::class.java,
+                    NOME_BANCO
+                )
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                    .build()
+                    .also { instancia = it }
+            }
 
         val MIGRATION_1_2 = object : Migration(1, 2) {
             override fun migrate(db: SupportSQLiteDatabase) {

@@ -1,4 +1,12 @@
-package com.example.armariovirtual
+package com.example.armariovirtual.ui
+
+import com.example.armariovirtual.R
+import com.example.armariovirtual.adapter.RoupaAdapter
+import com.example.armariovirtual.data.ArmarioDatabase
+import com.example.armariovirtual.model.Roupa
+import com.example.armariovirtual.model.Tipo
+import com.example.armariovirtual.util.configurarToolbar
+import com.example.armariovirtual.util.paraCaminhoDeArquivo
 
 import android.content.Intent
 import android.os.Bundle
@@ -12,14 +20,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import androidx.room.Room
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
-/** Lista das roupas do armário (RecyclerView em grade, 2 colunas) com filtros. */
+/** Lista das roupas do armário*/
 class ArmarioActivity : AppCompatActivity() {
 
     private lateinit var banco: ArmarioDatabase
@@ -39,16 +46,7 @@ class ArmarioActivity : AppCompatActivity() {
         setContentView(R.layout.activity_armario)
         configurarToolbar()
 
-        banco = Room.databaseBuilder(
-            applicationContext,
-            ArmarioDatabase::class.java,
-            "armario_db"
-        )
-            .addMigrations(
-                ArmarioDatabase.MIGRATION_1_2,
-                ArmarioDatabase.MIGRATION_2_3
-            )
-            .build()
+        banco = ArmarioDatabase.getInstance(this)
 
         listaRoupas = findViewById(R.id.listaRoupas)
         textoVazio = findViewById(R.id.textoVazio)
@@ -76,7 +74,7 @@ class ArmarioActivity : AppCompatActivity() {
         configurarFiltro(filtroEstilo, Tipo.ESTILO)
     }
 
-    /** Pergunta antes de apagar a peça (mesma confirmação da tela de detalhes). */
+    /** Pergunta antes de apagar*/
     private fun confirmarExclusao(roupa: Roupa) {
         MaterialAlertDialogBuilder(this)
             .setTitle(getString(R.string.delete_item_title))
@@ -116,7 +114,7 @@ class ArmarioActivity : AppCompatActivity() {
         }
     }
 
-    /** Filtro: posição 0 = "Todas"; as demais seguem a ordem de Tipo.chaves. */
+
     private fun configurarFiltro(spinner: Spinner, tipo: Tipo) {
         val opcoes = listOf(getString(R.string.filter_all)) + tipo.rotulos(this)
 
@@ -135,7 +133,7 @@ class ArmarioActivity : AppCompatActivity() {
         }
     }
 
-    /** Valor salvo escolhido no filtro, ou null quando está em "Todas". */
+    
     private fun valorDoFiltro(spinner: Spinner, tipo: Tipo): String? {
         val posicao = spinner.selectedItemPosition
         return if (posicao <= 0) null else tipo.chaves[posicao - 1]
