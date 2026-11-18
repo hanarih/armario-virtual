@@ -1,5 +1,6 @@
 package com.example.armariovirtual.ui
 
+import com.example.armariovirtual.databinding.ActivityAvaliarLookBinding
 import com.example.armariovirtual.R
 import com.example.armariovirtual.data.GeminiService
 import com.example.armariovirtual.util.configurarToolbar
@@ -8,9 +9,6 @@ import com.example.armariovirtual.util.setMarkdown
 
 import android.os.Bundle
 import android.net.Uri
-import android.widget.ImageView
-import android.widget.Button
-import android.widget.TextView
 import android.graphics.BitmapFactory
 import java.io.File
 import androidx.appcompat.app.AppCompatActivity
@@ -24,9 +22,7 @@ import kotlinx.coroutines.withContext
 
 class AvaliarLookActivity : AppCompatActivity() {
 
-    private lateinit var imgLook: ImageView
-    private lateinit var btnEscolher: Button
-    private lateinit var txtResultado: TextView
+    private lateinit var binding: ActivityAvaliarLookBinding
 
     private var imagemSelecionada: Uri? = null
     private var fotoCameraUri: Uri? = null
@@ -40,25 +36,22 @@ class AvaliarLookActivity : AppCompatActivity() {
 
             if (uri != null) {
                 imagemSelecionada = uri
-                imgLook.setImageURI(uri)
-                txtResultado.text =
+                binding.imgLookCompleto.setImageURI(uri)
+                binding.txtResultadoAvaliacao.text =
                     getString(R.string.rate_photo_taken)
             }
         } else {
-            txtResultado.text = getString(R.string.photo_not_taken)
+            binding.txtResultadoAvaliacao.text = getString(R.string.photo_not_taken)
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_avaliar_look)
-        configurarToolbar()
+        binding = ActivityAvaliarLookBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        configurarToolbar(binding.toolbar)
 
-        imgLook = findViewById(R.id.imgLookCompleto)
-        btnEscolher = findViewById(R.id.btnEscolherFotoLook)
-        txtResultado = findViewById(R.id.txtResultadoAvaliacao)
-
-        val btnAnalisar = findViewById<Button>(R.id.btnAnalisarLook)
+        val btnAnalisar = binding.btnAnalisarLook
 
         val selecionarFoto = registerForActivityResult(
             ActivityResultContracts.GetContent()
@@ -66,17 +59,17 @@ class AvaliarLookActivity : AppCompatActivity() {
 
             if (uri != null) {
                 imagemSelecionada = uri
-                imgLook.setImageURI(uri)
-                txtResultado.text =
+                binding.imgLookCompleto.setImageURI(uri)
+                binding.txtResultadoAvaliacao.text =
                     getString(R.string.rate_photo_selected)
             }
         }
 
-        btnEscolher.setOnClickListener {
+        binding.btnEscolherFotoLook.setOnClickListener {
             selecionarFoto.launch("image/*")
         }
 
-        findViewById<Button>(R.id.btnTirarFotoLook).setOnClickListener {
+        binding.btnTirarFotoLook.setOnClickListener {
 
             try {
                 val pasta = File(filesDir, "looks")
@@ -100,7 +93,7 @@ class AvaliarLookActivity : AppCompatActivity() {
                 tirarFoto.launch(uri)
 
             } catch (e: Exception) {
-                txtResultado.text =
+                binding.txtResultadoAvaliacao.text =
                     getString(R.string.err_open_camera, e.message)
             }
         }
@@ -110,13 +103,13 @@ class AvaliarLookActivity : AppCompatActivity() {
             val uri = imagemSelecionada
 
             if (uri == null) {
-                txtResultado.text =
+                binding.txtResultadoAvaliacao.text =
                     getString(R.string.rate_choose_first)
                 return@setOnClickListener
             }
 
             btnAnalisar.isEnabled = false
-            txtResultado.text = getString(R.string.analyzing_look)
+            binding.txtResultadoAvaliacao.text = getString(R.string.analyzing_look)
 
             lifecycleScope.launch {
                 try {
@@ -130,14 +123,14 @@ class AvaliarLookActivity : AppCompatActivity() {
                     val texto = GeminiService.avaliarLookCompleto(bitmap.limitarTamanho())
 
                     if (texto.isNullOrBlank()) {
-                        txtResultado.text =
+                        binding.txtResultadoAvaliacao.text =
                             getString(R.string.gemini_no_evaluation)
                     } else {
-                        txtResultado.setMarkdown(texto)
+                        binding.txtResultadoAvaliacao.setMarkdown(texto)
                     }
 
                 } catch (e: Exception) {
-                    txtResultado.text =
+                    binding.txtResultadoAvaliacao.text =
                         getString(R.string.rate_err, e.message)
                 } finally {
                     btnAnalisar.isEnabled = true

@@ -1,20 +1,16 @@
 package com.example.armariovirtual.adapter
 
-import com.example.armariovirtual.R
-import com.example.armariovirtual.model.Roupa
-import com.example.armariovirtual.model.Tipo
-import com.example.armariovirtual.util.carregarImagem
-
 import android.view.LayoutInflater
-import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
-import android.widget.ImageView
-import android.widget.TextView
 import androidx.lifecycle.LifecycleOwner
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
+import com.example.armariovirtual.R
+import com.example.armariovirtual.databinding.ItemRoupaBinding
+import com.example.armariovirtual.model.Roupa
+import com.example.armariovirtual.model.Tipo
+import com.example.armariovirtual.util.carregarImagem
 
 
 class RoupaAdapter(
@@ -23,37 +19,31 @@ class RoupaAdapter(
     private val aoExcluir: (Roupa) -> Unit
 ) : ListAdapter<Roupa, RoupaAdapter.RoupaViewHolder>(Diferenca) {
 
-    class RoupaViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-        val imagem: ImageView = view.findViewById(R.id.imagemItem)
-        val nome: TextView = view.findViewById(R.id.nomeItem)
-        val cor: TextView = view.findViewById(R.id.corItem)
-        val estilo: TextView = view.findViewById(R.id.estiloItem)
-        val excluir: Button = view.findViewById(R.id.btnExcluirItem)
-    }
+    class RoupaViewHolder(val binding: ItemRoupaBinding) : RecyclerView.ViewHolder(binding.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RoupaViewHolder {
-        val view = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_roupa, parent, false)
+        val binding = ItemRoupaBinding.inflate(LayoutInflater.from(parent.context), parent, false)
 
-        return RoupaViewHolder(view)
+        return RoupaViewHolder(binding)
     }
 
     override fun onBindViewHolder(holder: RoupaViewHolder, position: Int) {
         val roupa = getItem(position)
-        val contexto = holder.itemView.context
+        val binding = holder.binding
+        val contexto = binding.root.context
 
-        holder.nome.text = Tipo.CATEGORIA.rotulo(contexto, roupa.nome)
-        holder.cor.text = contexto.getString(
+        binding.nomeItem.text = Tipo.CATEGORIA.rotulo(contexto, roupa.nome)
+        binding.corItem.text = contexto.getString(
             R.string.item_color, Tipo.COR.rotulo(contexto, roupa.cor)
         )
-        holder.estilo.text = contexto.getString(
+        binding.estiloItem.text = contexto.getString(
             R.string.item_style, Tipo.ESTILO.rotulo(contexto, roupa.estilo)
         )
 
-        holder.imagem.carregarImagem(dono, roupa.caminhoImagem, 180, 170)
+        binding.imagemItem.carregarImagem(dono, roupa.caminhoImagem, 180, 170)
 
-        holder.itemView.setOnClickListener { aoClicar(roupa) }
-        holder.excluir.setOnClickListener { aoExcluir(roupa) }
+        binding.root.setOnClickListener { aoClicar(roupa) }
+        binding.btnExcluirItem.setOnClickListener { aoExcluir(roupa) }
     }
 
     private object Diferenca : DiffUtil.ItemCallback<Roupa>() {

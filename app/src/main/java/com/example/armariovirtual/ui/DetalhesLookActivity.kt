@@ -1,5 +1,7 @@
 package com.example.armariovirtual.ui
 
+import com.example.armariovirtual.databinding.ActivityDetalhesLookBinding
+import com.example.armariovirtual.databinding.ItemPecaDetalheBinding
 import com.example.armariovirtual.R
 import com.example.armariovirtual.data.ArmarioDatabase
 import com.example.armariovirtual.model.Look
@@ -13,10 +15,6 @@ import com.example.armariovirtual.util.setMarkdown
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.TextView
 import android.widget.Toast
 import java.io.File
 import androidx.appcompat.app.AppCompatActivity
@@ -28,24 +26,27 @@ import kotlinx.coroutines.withContext
 
 class DetalhesLookActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivityDetalhesLookBinding
+
     private lateinit var banco: ArmarioDatabase
 
     private var lookAtual: Look? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_detalhes_look)
-        configurarToolbar()
+        binding = ActivityDetalhesLookBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        configurarToolbar(binding.toolbar)
 
-        val nome = findViewById<TextView>(R.id.nomeLookDetalhes)
-        val data = findViewById<TextView>(R.id.dataLookDetalhes)
-        val analise = findViewById<TextView>(R.id.analiseLookDetalhes)
-        val imagens = findViewById<LinearLayout>(R.id.imagensDetalhes)
-        val btnEditarNome = findViewById<Button>(R.id.btnEditarNome)
-        val btnFavorito = findViewById<Button>(R.id.btnFavorito)
+        val nome = binding.nomeLookDetalhes
+        val data = binding.dataLookDetalhes
+        val analise = binding.analiseLookDetalhes
+        val imagens = binding.imagensDetalhes
+        val btnEditarNome = binding.btnEditarNome
+        val btnFavorito = binding.btnFavorito
 
         // Intent IMPLÍCITA: ACTION_SEND + text/plain abre o seletor de apps (WhatsApp, e-mail...)
-        findViewById<Button>(R.id.btnCompartilharLook).setOnClickListener {
+        binding.btnCompartilharLook.setOnClickListener {
             val look = lookAtual ?: return@setOnClickListener
 
             val texto = getString(
@@ -192,13 +193,9 @@ class DetalhesLookActivity : AppCompatActivity() {
 
                     if (arquivo.exists()) {
                         // visual definido em res/layout/item_peca_detalhe.xml
-                        val item = layoutInflater.inflate(
-                            R.layout.item_peca_detalhe,
-                            imagens,
-                            false
-                        )
+                        val item = ItemPecaDetalheBinding.inflate(layoutInflater, imagens, false)
 
-                        val imagem = item.findViewById<ImageView>(R.id.imagemPecaDetalhe)
+                        val imagem = item.imagemPecaDetalhe
                         imagem.carregarImagem(
                             this@DetalhesLookActivity,
                             arquivo.absolutePath,
@@ -208,10 +205,10 @@ class DetalhesLookActivity : AppCompatActivity() {
                         imagem.contentDescription =
                             Tipo.CATEGORIA.rotulo(this@DetalhesLookActivity, roupa.nome)
 
-                        item.findViewById<TextView>(R.id.nomePecaDetalhe).text =
+                        item.nomePecaDetalhe.text =
                             Tipo.CATEGORIA.rotulo(this@DetalhesLookActivity, roupa.nome)
 
-                        imagens.addView(item)
+                        imagens.addView(item.root)
                     }
                 }
 

@@ -1,6 +1,6 @@
 package com.example.armariovirtual.ui
 
-import com.example.armariovirtual.R
+import com.example.armariovirtual.databinding.ActivityMainBinding
 import com.example.armariovirtual.util.dp
 
 import android.content.Intent
@@ -11,24 +11,32 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 
+/**
+ * Tela inicial: apenas o painel de navegação.
+ * O cadastro/edição de roupas fica em CadastroActivity.
+ * O Firebase (Gemini + App Check) é inicializado em ArmarioApp.
+ */
 class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         enableEdgeToEdge()
-        setContentView(R.layout.activity_main)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        abrirAoClicar(R.id.btnAdicionarRoupa, CadastroActivity::class.java)
-        abrirAoClicar(R.id.btnVerArmario, ArmarioActivity::class.java)
-        abrirAoClicar(R.id.btnMontarLook, MontarLookActivity::class.java)
-        abrirAoClicar(R.id.btnMeusLooks, MeusLooksActivity::class.java)
-        abrirAoClicar(R.id.btnLooksOcasion, LooksPorOcasionActivity::class.java)
-        abrirAoClicar(R.id.btnAvaliarLook, AvaliarLookActivity::class.java)
+        abrirAoClicar(binding.btnAdicionarRoupa, CadastroActivity::class.java)
+        abrirAoClicar(binding.btnVerArmario, ArmarioActivity::class.java)
+        abrirAoClicar(binding.btnMontarLook, MontarLookActivity::class.java)
+        abrirAoClicar(binding.btnMeusLooks, MeusLooksActivity::class.java)
+        abrirAoClicar(binding.btnLooksOcasion, LooksPorOcasionActivity::class.java)
+        abrirAoClicar(binding.btnAvaliarLook, AvaliarLookActivity::class.java)
 
         // Mantém o respiro de 20dp do layout somando-o às barras do sistema
         val margem = dp(20)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(
                 systemBars.left + margem,
@@ -40,8 +48,8 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun abrirAoClicar(idView: Int, destino: Class<*>) {
-        findViewById<View>(idView).setOnClickListener {
+    private fun abrirAoClicar(vista: View, destino: Class<*>) {
+        vista.setOnClickListener {
             startActivity(Intent(this, destino))
         }
     }

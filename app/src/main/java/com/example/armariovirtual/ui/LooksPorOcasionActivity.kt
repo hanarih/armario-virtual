@@ -1,5 +1,6 @@
 package com.example.armariovirtual.ui
 
+import com.example.armariovirtual.databinding.ActivityLooksPorOcasionBinding
 import com.example.armariovirtual.R
 import com.example.armariovirtual.data.ArmarioDatabase
 import com.example.armariovirtual.data.GeminiService
@@ -9,9 +10,6 @@ import com.example.armariovirtual.util.setMarkdown
 
 import android.os.Bundle
 import android.widget.ArrayAdapter
-import android.widget.Button
-import android.widget.Spinner
-import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 
@@ -19,22 +17,24 @@ import kotlinx.coroutines.launch
 
 class LooksPorOcasionActivity : AppCompatActivity() {
 
-    private lateinit var spOcasion: Spinner
+    private lateinit var binding: ActivityLooksPorOcasionBinding
+
     private lateinit var banco: ArmarioDatabase
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_looks_por_ocasion)
-        configurarToolbar()
+        binding = ActivityLooksPorOcasionBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        configurarToolbar(binding.toolbar)
 
         banco = ArmarioDatabase.getInstance(this)
 
-        val btnGerar = findViewById<Button>(R.id.btnGerarLookOcasion)
-        val txtResultado = findViewById<TextView>(R.id.txtResultadoOcasion)
+        val btnGerar = binding.btnGerarLookOcasion
+        val txtResultado = binding.txtResultadoOcasion
 
         btnGerar.setOnClickListener {
 
-            val ocasiao = Tipo.OCASIAO.chaves[spOcasion.selectedItemPosition]
+            val ocasiao = Tipo.OCASIAO.chaves[binding.spOcasion.selectedItemPosition]
 
             btnGerar.isEnabled = false
             txtResultado.text = getString(R.string.occasion_creating)
@@ -58,8 +58,6 @@ class LooksPorOcasionActivity : AppCompatActivity() {
             }
         }
 
-        spOcasion = findViewById(R.id.spOcasion)
-
         val adapter = ArrayAdapter(
             this,
             R.layout.item_spinner,
@@ -70,6 +68,6 @@ class LooksPorOcasionActivity : AppCompatActivity() {
             R.layout.item_spinner_dropdown
         )
 
-        spOcasion.adapter = adapter
+        binding.spOcasion.adapter = adapter
     }
 }

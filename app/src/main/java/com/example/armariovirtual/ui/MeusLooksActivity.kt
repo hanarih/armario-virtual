@@ -1,5 +1,8 @@
 package com.example.armariovirtual.ui
 
+import com.example.armariovirtual.databinding.ActivityMeusLooksBinding
+import com.example.armariovirtual.databinding.ItemLookBinding
+import com.example.armariovirtual.databinding.ItemThumbBinding
 import com.example.armariovirtual.R
 import com.example.armariovirtual.data.ArmarioDatabase
 import com.example.armariovirtual.model.Tipo
@@ -9,8 +12,6 @@ import com.example.armariovirtual.util.setMarkdown
 
 import android.os.Bundle
 import android.view.View
-import android.widget.Button
-import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -19,29 +20,25 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-import android.widget.ImageView
-
 import androidx.core.content.ContextCompat
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class MeusLooksActivity : AppCompatActivity() {
 
+    private lateinit var binding: ActivityMeusLooksBinding
+
     private lateinit var banco: ArmarioDatabase
-    private lateinit var listaLooks: LinearLayout
-    private lateinit var textoSemLooks: TextView
 
     private var mostrarApenasFavoritos = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_meus_looks)
-        configurarToolbar()
+        binding = ActivityMeusLooksBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        configurarToolbar(binding.toolbar)
 
-        listaLooks = findViewById(R.id.listaLooks)
-        textoSemLooks = findViewById(R.id.textoSemLooks)
-
-        val btnTodos = findViewById<Button>(R.id.btnTodosLooks)
-        val btnFavoritos = findViewById<Button>(R.id.btnFavoritosLooks)
+        val btnTodos = binding.btnTodosLooks
+        val btnFavoritos = binding.btnFavoritosLooks
 
         btnTodos.setOnClickListener {
             mostrarApenasFavoritos = false
@@ -59,9 +56,7 @@ class MeusLooksActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (::listaLooks.isInitialized) {
-            carregarLooks()
-        }
+        carregarLooks()
     }
 
     private fun carregarLooks() {
@@ -76,27 +71,27 @@ class MeusLooksActivity : AppCompatActivity() {
                 looks
             }
 
-            listaLooks.removeAllViews()
+            binding.listaLooks.removeAllViews()
 
             if (looksFiltrados.isEmpty()) {
-                textoSemLooks.text = if (mostrarApenasFavoritos) {
+                binding.textoSemLooks.text = if (mostrarApenasFavoritos) {
                     getString(R.string.my_looks_empty_fav)
                 } else {
                     getString(R.string.my_looks_empty)
                 }
 
-                textoSemLooks.visibility = View.VISIBLE
+                binding.textoSemLooks.visibility = View.VISIBLE
                 return@launch
             }
 
-            textoSemLooks.visibility = View.GONE
+            binding.textoSemLooks.visibility = View.GONE
 
             for (look in looksFiltrados) {
 
                 // visual do card definido em res/layout/item_look.xml
-                val card = layoutInflater.inflate(R.layout.item_look, listaLooks, false)
+                val card = ItemLookBinding.inflate(layoutInflater, binding.listaLooks, false)
 
-                card.setOnClickListener {
+                card.root.setOnClickListener {
                     val intent = android.content.Intent(
                         this@MeusLooksActivity,
                         DetalhesLookActivity::class.java
@@ -116,16 +111,12 @@ class MeusLooksActivity : AppCompatActivity() {
                     }
                 }
 
-                val linhaImagens = card.findViewById<LinearLayout>(R.id.linhaImagens)
+                val linhaImagens = card.linhaImagens
                 val maxMiniaturas = 4
 
                 for (roupa in roupasDoLook.take(maxMiniaturas)) {
 
-                    val imagem = layoutInflater.inflate(
-                        R.layout.item_thumb,
-                        linhaImagens,
-                        false
-                    ) as ImageView
+                    val imagem = ItemThumbBinding.inflate(layoutInflater, linhaImagens, false).root
 
                     imagem.carregarImagem(this@MeusLooksActivity, roupa.caminhoImagem, 64, 80)
 
@@ -146,12 +137,12 @@ class MeusLooksActivity : AppCompatActivity() {
                     linhaImagens.addView(mais)
                 }
 
-                card.findViewById<TextView>(R.id.nomeLookItem).text = look.nome
-                card.findViewById<TextView>(R.id.dataLookItem).text =
+                card.nomeLookItem.text = look.nome
+                card.dataLookItem.text =
                     getString(R.string.saved_on, look.dataCriacao)
-                card.findViewById<TextView>(R.id.analiseLookItem).setMarkdown(look.analise)
+                card.analiseLookItem.setMarkdown(look.analise)
 
-                card.findViewById<Button>(R.id.btnExcluirLookItem).setOnClickListener {
+                card.btnExcluirLookItem.setOnClickListener {
                     MaterialAlertDialogBuilder(this@MeusLooksActivity)
                         .setTitle(getString(R.string.look_delete))
                         .setMessage(getString(R.string.delete_look_message))
@@ -174,7 +165,7 @@ class MeusLooksActivity : AppCompatActivity() {
                         .show()
                 }
 
-                listaLooks.addView(card)
+                binding.listaLooks.addView(card.root)
             }
         }
     }

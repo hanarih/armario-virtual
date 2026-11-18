@@ -1,15 +1,13 @@
 package com.example.armariovirtual.util
 
-import com.example.armariovirtual.R
-
 import android.content.Context
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.appbar.MaterialToolbar
 import java.util.Locale
 
-/** Faz a seta da toolbar (R.id.toolbar) voltar para a tela anterior. */
-fun AppCompatActivity.configurarToolbar() {
-    findViewById<MaterialToolbar>(R.id.toolbar)?.setNavigationOnClickListener {
+/** Faz a seta da toolbar voltar para a tela anterior. */
+fun AppCompatActivity.configurarToolbar(toolbar: MaterialToolbar) {
+    toolbar.setNavigationOnClickListener {
         finish()
     }
 }

@@ -1,5 +1,7 @@
 package com.example.armariovirtual.ui
 
+import com.example.armariovirtual.databinding.ActivityMontarLookBinding
+import com.example.armariovirtual.databinding.ItemPecaLookBinding
 import com.example.armariovirtual.R
 import com.example.armariovirtual.data.ArmarioDatabase
 import com.example.armariovirtual.data.GeminiService
@@ -16,11 +18,6 @@ import com.example.armariovirtual.util.setMarkdown
 import android.os.Bundle
 import android.graphics.BitmapFactory
 import android.view.View
-import android.widget.CheckBox
-import android.widget.ImageView
-import android.widget.LinearLayout
-import android.widget.TextView
-import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
 
@@ -32,13 +29,9 @@ import kotlinx.coroutines.withContext
 
 class MontarLookActivity : AppCompatActivity() {
 
-    private lateinit var banco: ArmarioDatabase
-    private lateinit var listaPecas: LinearLayout
-    private lateinit var textoVazio: TextView
-    private lateinit var btnAnalisar: Button
-    private lateinit var resultadoLook: TextView
+    private lateinit var binding: ActivityMontarLookBinding
 
-    private lateinit var btnSalvarLook: Button
+    private lateinit var banco: ArmarioDatabase
 
     private var analiseAtual: String? = null
 
@@ -46,17 +39,12 @@ class MontarLookActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_montar_look)
-        configurarToolbar()
+        binding = ActivityMontarLookBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        configurarToolbar(binding.toolbar)
 
-        listaPecas = findViewById(R.id.listaPecasLook)
-        textoVazio = findViewById(R.id.textoNenhumaPeca)
-        btnAnalisar = findViewById(R.id.btnAnalisarLook)
-        resultadoLook = findViewById(R.id.resultadoLook)
-
-        btnSalvarLook = findViewById(R.id.btnSalvarLook)
-        btnSalvarLook.visibility = View.GONE
-        btnSalvarLook.setOnClickListener {
+        binding.btnSalvarLook.visibility = View.GONE
+        binding.btnSalvarLook.setOnClickListener {
             salvarLook()
         }
 
@@ -64,7 +52,7 @@ class MontarLookActivity : AppCompatActivity() {
 
         carregarRoupas()
 
-        btnAnalisar.setOnClickListener {
+        binding.btnAnalisarLook.setOnClickListener {
             analisarLook()
         }
     }
@@ -73,35 +61,35 @@ class MontarLookActivity : AppCompatActivity() {
         lifecycleScope.launch {
             val roupas = banco.roupaDao().listarTodas()
 
-            listaPecas.removeAllViews()
+            binding.listaPecasLook.removeAllViews()
 
             if (roupas.isEmpty()) {
-                textoVazio.visibility = View.VISIBLE
+                binding.textoNenhumaPeca.visibility = View.VISIBLE
                 return@launch
             }
 
-            textoVazio.visibility = View.GONE
+            binding.textoNenhumaPeca.visibility = View.GONE
 
             for (roupa in roupas) {
 
                 // visual do item definido em res/layout/item_peca_look.xml
-                val item = layoutInflater.inflate(R.layout.item_peca_look, listaPecas, false)
+                val item = ItemPecaLookBinding.inflate(layoutInflater, binding.listaPecasLook, false)
 
-                item.findViewById<ImageView>(R.id.imagemPeca)
+                item.imagemPeca
                     .carregarImagem(this@MontarLookActivity, roupa.caminhoImagem, 64, 80)
-                item.findViewById<TextView>(R.id.nomePeca).text =
+                item.nomePeca.text =
                     Tipo.CATEGORIA.rotulo(this@MontarLookActivity, roupa.nome)
-                item.findViewById<TextView>(R.id.detalhesPeca).text =
+                item.detalhesPeca.text =
                     "${Tipo.COR.rotulo(this@MontarLookActivity, roupa.cor)} • " +
                             Tipo.ESTILO.rotulo(this@MontarLookActivity, roupa.estilo)
 
-                val checkBox = item.findViewById<CheckBox>(R.id.checkPeca)
+                val checkBox = item.checkPeca
 
                 checkBox.setOnCheckedChangeListener { _, marcado ->
 
                     analiseAtual = null
-                    btnSalvarLook.visibility = View.GONE
-                    resultadoLook.text = ""
+                    binding.btnSalvarLook.visibility = View.GONE
+                    binding.resultadoLook.text = ""
 
                     if (marcado) {
                         roupasSelecionadas.add(roupa)
@@ -113,9 +101,9 @@ class MontarLookActivity : AppCompatActivity() {
                 }
 
                 // tocar em qualquer parte do card marca/desmarca a peça
-                item.setOnClickListener { checkBox.toggle() }
+                item.root.setOnClickListener { checkBox.toggle() }
 
-                listaPecas.addView(item)
+                binding.listaPecasLook.addView(item.root)
             }
         }
     }
@@ -123,12 +111,12 @@ class MontarLookActivity : AppCompatActivity() {
     private fun analisarLook() {
 
         if (roupasSelecionadas.isEmpty()) {
-            resultadoLook.text = getString(R.string.make_look_select_one)
+            binding.resultadoLook.text = getString(R.string.make_look_select_one)
             return
         }
 
-        btnAnalisar.isEnabled = false
-        resultadoLook.text = getString(R.string.analyzing_look)
+        binding.btnAnalisarLook.isEnabled = false
+        binding.resultadoLook.text = getString(R.string.analyzing_look)
 
         lifecycleScope.launch {
             try {
@@ -147,20 +135,20 @@ class MontarLookActivity : AppCompatActivity() {
                 val texto = GeminiService.avaliarCombinacao(imagens)
 
                 if (texto.isBlank()) {
-                    resultadoLook.text = getString(R.string.gemini_no_analysis)
+                    binding.resultadoLook.text = getString(R.string.gemini_no_analysis)
                     analiseAtual = null
-                    btnSalvarLook.visibility = View.GONE
+                    binding.btnSalvarLook.visibility = View.GONE
                 } else {
-                    resultadoLook.setMarkdown(texto)
+                    binding.resultadoLook.setMarkdown(texto)
                     analiseAtual = texto
-                    btnSalvarLook.visibility = View.VISIBLE
+                    binding.btnSalvarLook.visibility = View.VISIBLE
                 }
 
             } catch (e: Exception) {
-                resultadoLook.text =
+                binding.resultadoLook.text =
                     getString(R.string.make_look_err, e.message)
             } finally {
-                btnAnalisar.isEnabled = true
+                binding.btnAnalisarLook.isEnabled = true
             }
         }
     }
@@ -220,7 +208,7 @@ class MontarLookActivity : AppCompatActivity() {
                             android.widget.Toast.LENGTH_SHORT
                         ).show()
 
-                        btnSalvarLook.visibility = View.GONE
+                        binding.btnSalvarLook.visibility = View.GONE
                         analiseAtual = null
 
                     } catch (e: Exception) {

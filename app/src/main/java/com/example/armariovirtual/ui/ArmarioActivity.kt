@@ -1,5 +1,6 @@
 package com.example.armariovirtual.ui
 
+import com.example.armariovirtual.databinding.ActivityArmarioBinding
 import com.example.armariovirtual.R
 import com.example.armariovirtual.adapter.RoupaAdapter
 import com.example.armariovirtual.data.ArmarioDatabase
@@ -14,7 +15,6 @@ import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Spinner
-import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -26,34 +26,23 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
-/** Lista das roupas do armário*/
+/** Lista das roupas do armário (RecyclerView em grade, 2 colunas) com filtros. */
 class ArmarioActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityArmarioBinding
 
     private lateinit var banco: ArmarioDatabase
     private lateinit var adaptador: RoupaAdapter
-
-    private lateinit var listaRoupas: RecyclerView
-    private lateinit var textoVazio: TextView
-    private lateinit var contadorRoupas: TextView
-    private lateinit var filtroCategoria: Spinner
-    private lateinit var filtroCor: Spinner
-    private lateinit var filtroEstilo: Spinner
 
     private var todasRoupas: List<Roupa> = emptyList()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_armario)
-        configurarToolbar()
+        binding = ActivityArmarioBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        configurarToolbar(binding.toolbar)
 
         banco = ArmarioDatabase.getInstance(this)
-
-        listaRoupas = findViewById(R.id.listaRoupas)
-        textoVazio = findViewById(R.id.textoVazio)
-        contadorRoupas = findViewById(R.id.contadorRoupas)
-        filtroCategoria = findViewById(R.id.filtroCategoria)
-        filtroCor = findViewById(R.id.filtroCor)
-        filtroEstilo = findViewById(R.id.filtroEstilo)
 
         // tocar em um item abre os detalhes (Intent explícita)
         adaptador = RoupaAdapter(
@@ -66,15 +55,15 @@ class ArmarioActivity : AppCompatActivity() {
             aoExcluir = { roupa -> confirmarExclusao(roupa) }
         )
 
-        listaRoupas.layoutManager = GridLayoutManager(this, 2)
-        listaRoupas.adapter = adaptador
+        binding.listaRoupas.layoutManager = GridLayoutManager(this, 2)
+        binding.listaRoupas.adapter = adaptador
 
-        configurarFiltro(filtroCategoria, Tipo.CATEGORIA)
-        configurarFiltro(filtroCor, Tipo.COR)
-        configurarFiltro(filtroEstilo, Tipo.ESTILO)
+        configurarFiltro(binding.filtroCategoria, Tipo.CATEGORIA)
+        configurarFiltro(binding.filtroCor, Tipo.COR)
+        configurarFiltro(binding.filtroEstilo, Tipo.ESTILO)
     }
 
-    /** Pergunta antes de apagar*/
+    /** Pergunta antes de apagar a peça (mesma confirmação da tela de detalhes). */
     private fun confirmarExclusao(roupa: Roupa) {
         MaterialAlertDialogBuilder(this)
             .setTitle(getString(R.string.delete_item_title))
@@ -114,7 +103,7 @@ class ArmarioActivity : AppCompatActivity() {
         }
     }
 
-
+    /** Filtro: posição 0 = "Todas"; as demais seguem a ordem de Tipo.chaves. */
     private fun configurarFiltro(spinner: Spinner, tipo: Tipo) {
         val opcoes = listOf(getString(R.string.filter_all)) + tipo.rotulos(this)
 
@@ -133,16 +122,16 @@ class ArmarioActivity : AppCompatActivity() {
         }
     }
 
-    
+    /** Valor salvo escolhido no filtro, ou null quando está em "Todas". */
     private fun valorDoFiltro(spinner: Spinner, tipo: Tipo): String? {
         val posicao = spinner.selectedItemPosition
         return if (posicao <= 0) null else tipo.chaves[posicao - 1]
     }
 
     private fun atualizarLista() {
-        val categoria = valorDoFiltro(filtroCategoria, Tipo.CATEGORIA)
-        val cor = valorDoFiltro(filtroCor, Tipo.COR)
-        val estilo = valorDoFiltro(filtroEstilo, Tipo.ESTILO)
+        val categoria = valorDoFiltro(binding.filtroCategoria, Tipo.CATEGORIA)
+        val cor = valorDoFiltro(binding.filtroCor, Tipo.COR)
+        val estilo = valorDoFiltro(binding.filtroEstilo, Tipo.ESTILO)
 
         val filtradas = todasRoupas.filter { roupa ->
             (categoria == null || roupa.nome == categoria) &&
@@ -152,16 +141,16 @@ class ArmarioActivity : AppCompatActivity() {
 
         adaptador.submitList(filtradas)
 
-        contadorRoupas.text =
+        binding.contadorRoupas.text =
             getString(R.string.wardrobe_count, filtradas.size, todasRoupas.size)
 
         if (filtradas.isEmpty()) {
-            textoVazio.visibility = View.VISIBLE
-            textoVazio.text = getString(
+            binding.textoVazio.visibility = View.VISIBLE
+            binding.textoVazio.text = getString(
                 if (todasRoupas.isEmpty()) R.string.wardrobe_empty else R.string.wardrobe_none_found
             )
         } else {
-            textoVazio.visibility = View.GONE
+            binding.textoVazio.visibility = View.GONE
         }
     }
 }

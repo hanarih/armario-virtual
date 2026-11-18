@@ -1,5 +1,6 @@
 package com.example.armariovirtual.ui
 
+import com.example.armariovirtual.databinding.ActivityCadastroBinding
 import com.example.armariovirtual.R
 import com.example.armariovirtual.data.ArmarioDatabase
 import com.example.armariovirtual.data.GeminiService
@@ -17,16 +18,12 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
-import android.widget.Button
-import android.widget.ImageView
 import android.widget.Spinner
-import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.FileProvider
 import androidx.lifecycle.lifecycleScope
-import com.google.android.material.appbar.MaterialToolbar
 
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -35,21 +32,12 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 
-/**
- * Cadastro de roupas.
- */
+
 class CadastroActivity : AppCompatActivity() {
 
-    private lateinit var banco: ArmarioDatabase
+    private lateinit var binding: ActivityCadastroBinding
 
-    private lateinit var imagem: ImageView
-    private lateinit var btnAnalisar: Button
-    private lateinit var btnSalvar: Button
-    private lateinit var resposta: TextView
-    private lateinit var blocoEdicao: View
-    private lateinit var spCategoria: Spinner
-    private lateinit var spCor: Spinner
-    private lateinit var spEstilo: Spinner
+    private lateinit var banco: ArmarioDatabase
 
     private var roupaId = 0                      // 0 = adicionando; diferente de 0 = editando
     private val editando: Boolean get() = roupaId != 0
@@ -71,44 +59,36 @@ class CadastroActivity : AppCompatActivity() {
         if (sucesso) {
             fotoCameraUri?.let { aoEscolherFoto(it, R.string.register_photo_taken) }
         } else {
-            resposta.text = getString(R.string.photo_not_taken)
+            binding.resposta.text = getString(R.string.photo_not_taken)
         }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_cadastro)
-        configurarToolbar()
+        binding = ActivityCadastroBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        configurarToolbar(binding.toolbar)
 
         banco = ArmarioDatabase.getInstance(this)
 
-        imagem = findViewById(R.id.imagemRoupa)
-        btnAnalisar = findViewById(R.id.btnAnalisar)
-        btnSalvar = findViewById(R.id.btnSalvar)
-        resposta = findViewById(R.id.resposta)
-        blocoEdicao = findViewById(R.id.blocoEdicao)
-        spCategoria = findViewById(R.id.spCategoria)
-        spCor = findViewById(R.id.spCor)
-        spEstilo = findViewById(R.id.spEstilo)
-
-        configurarSpinner(spCategoria, Tipo.CATEGORIA)
-        configurarSpinner(spCor, Tipo.COR)
-        configurarSpinner(spEstilo, Tipo.ESTILO)
+        configurarSpinner(binding.spCategoria, Tipo.CATEGORIA)
+        configurarSpinner(binding.spCor, Tipo.COR)
+        configurarSpinner(binding.spEstilo, Tipo.ESTILO)
 
         roupaId = intent.getIntExtra("roupa_id", 0)
         if (editando) prepararEdicao()
 
-        findViewById<Button>(R.id.btnEscolherFoto).setOnClickListener {
+        binding.btnEscolherFoto.setOnClickListener {
             selecionarFoto.launch("image/*")
         }
 
-        findViewById<Button>(R.id.btnTirarFoto).setOnClickListener {
+        binding.btnTirarFoto.setOnClickListener {
             abrirCamera()
         }
 
-        btnAnalisar.setOnClickListener { analisar() }
+        binding.btnAnalisar.setOnClickListener { analisar() }
 
-        btnSalvar.setOnClickListener {
+        binding.btnSalvar.setOnClickListener {
             if (editando) salvarEdicao() else salvarNova()
         }
     }
@@ -121,12 +101,12 @@ class CadastroActivity : AppCompatActivity() {
 
     private fun aoEscolherFoto(uri: Uri, mensagem: Int) {
         imagemSelecionada = uri
-        imagem.setImageURI(uri)
+        binding.imagemRoupa.setImageURI(uri)
 
         analiseAtual = null
-        btnSalvar.visibility = View.GONE
+        binding.btnSalvar.visibility = View.GONE
 
-        resposta.text = getString(mensagem)
+        binding.resposta.text = getString(mensagem)
     }
 
     private fun abrirCamera() {
@@ -152,21 +132,21 @@ class CadastroActivity : AppCompatActivity() {
             tirarFoto.launch(uri)
 
         } catch (e: Exception) {
-            resposta.text = getString(R.string.err_open_camera, e.message)
+            binding.resposta.text = getString(R.string.err_open_camera, e.message)
         }
     }
 
     // ------------------------------------------------------------------ edição
 
     private fun prepararEdicao() {
-        findViewById<MaterialToolbar>(R.id.toolbar).setTitle(R.string.register_title_edit)
+        binding.toolbar.setTitle(R.string.register_title_edit)
 
         // a foto não pode ser trocada: a análise do Gemini pertence a ela
-        findViewById<View>(R.id.linhaFotos).visibility = View.GONE
+        binding.linhaFotos.visibility = View.GONE
 
-        blocoEdicao.visibility = View.VISIBLE
-        btnSalvar.setText(R.string.register_save_changes)
-        btnSalvar.visibility = View.VISIBLE
+        binding.blocoEdicao.visibility = View.VISIBLE
+        binding.btnSalvar.setText(R.string.register_save_changes)
+        binding.btnSalvar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
             val roupa = banco.roupaDao().buscarPorId(roupaId)
@@ -182,13 +162,13 @@ class CadastroActivity : AppCompatActivity() {
             imagemSalva = roupa.caminhoImagem
             analiseAtual = roupa.analise
 
-            selecionar(spCategoria, Tipo.CATEGORIA.indiceDe(roupa.nome))
-            selecionar(spCor, Tipo.COR.indiceDe(roupa.cor))
-            selecionar(spEstilo, Tipo.ESTILO.indiceDe(roupa.estilo))
+            selecionar(binding.spCategoria, Tipo.CATEGORIA.indiceDe(roupa.nome))
+            selecionar(binding.spCor, Tipo.COR.indiceDe(roupa.cor))
+            selecionar(binding.spEstilo, Tipo.ESTILO.indiceDe(roupa.estilo))
 
-            imagem.carregarImagem(this@CadastroActivity, roupa.caminhoImagem, 360, 260)
+            binding.imagemRoupa.carregarImagem(this@CadastroActivity, roupa.caminhoImagem, 360, 260)
 
-            if (roupa.analise.isNotBlank()) resposta.setMarkdown(roupa.analise)
+            if (roupa.analise.isNotBlank()) binding.resposta.setMarkdown(roupa.analise)
         }
     }
 
@@ -199,17 +179,17 @@ class CadastroActivity : AppCompatActivity() {
     private fun salvarEdicao() {
         val caminho = imagemSalva ?: return
 
-        btnSalvar.isEnabled = false
-        resposta.text = getString(R.string.register_saving)
+        binding.btnSalvar.isEnabled = false
+        binding.resposta.text = getString(R.string.register_saving)
 
         lifecycleScope.launch {
             try {
                 // a foto continua a mesma; só categoria, cor, estilo (e a análise) mudam
                 val roupa = Roupa(
                     id = roupaId,
-                    nome = Tipo.CATEGORIA.chaves[spCategoria.selectedItemPosition],
-                    cor = Tipo.COR.chaves[spCor.selectedItemPosition],
-                    estilo = Tipo.ESTILO.chaves[spEstilo.selectedItemPosition],
+                    nome = Tipo.CATEGORIA.chaves[binding.spCategoria.selectedItemPosition],
+                    cor = Tipo.COR.chaves[binding.spCor.selectedItemPosition],
+                    estilo = Tipo.ESTILO.chaves[binding.spEstilo.selectedItemPosition],
                     caminhoImagem = caminho,
                     analise = analiseAtual.orEmpty()
                 )
@@ -223,8 +203,8 @@ class CadastroActivity : AppCompatActivity() {
                 finish()
 
             } catch (e: Exception) {
-                resposta.text = getString(R.string.register_err_save, e.message)
-                btnSalvar.isEnabled = true
+                binding.resposta.text = getString(R.string.register_err_save, e.message)
+                binding.btnSalvar.isEnabled = true
             }
         }
     }
@@ -236,18 +216,18 @@ class CadastroActivity : AppCompatActivity() {
         val salva = imagemSalva
 
         if (uri == null && salva == null) {
-            resposta.text = getString(R.string.register_choose_photo_first)
+            binding.resposta.text = getString(R.string.register_choose_photo_first)
             return
         }
 
-        btnAnalisar.isEnabled = false
+        binding.btnAnalisar.isEnabled = false
 
         if (!editando) {
-            btnSalvar.visibility = View.GONE
+            binding.btnSalvar.visibility = View.GONE
             analiseAtual = null
         }
 
-        resposta.text = getString(R.string.register_analyzing)
+        binding.resposta.text = getString(R.string.register_analyzing)
 
         lifecycleScope.launch {
             try {
@@ -264,24 +244,24 @@ class CadastroActivity : AppCompatActivity() {
                 val texto = GeminiService.classificarRoupa(bitmap.limitarTamanho())
 
                 if (texto.isBlank()) {
-                    resposta.text = getString(R.string.gemini_no_analysis)
+                    binding.resposta.text = getString(R.string.gemini_no_analysis)
                 } else {
                     analiseAtual = texto
-                    resposta.setMarkdown(texto)
-                    btnSalvar.visibility = View.VISIBLE
+                    binding.resposta.setMarkdown(texto)
+                    binding.btnSalvar.visibility = View.VISIBLE
 
                     if (editando) {
                         // atualiza os campos de edição com o que a IA identificou
-                        selecionar(spCategoria, Tipo.CATEGORIA.indiceDe(extrairCampo(texto, "Categoria")))
-                        selecionar(spCor, Tipo.COR.indiceDe(extrairCampo(texto, "Cor")))
-                        selecionar(spEstilo, Tipo.ESTILO.indiceDe(extrairCampo(texto, "Estilo")))
+                        selecionar(binding.spCategoria, Tipo.CATEGORIA.indiceDe(extrairCampo(texto, "Categoria")))
+                        selecionar(binding.spCor, Tipo.COR.indiceDe(extrairCampo(texto, "Cor")))
+                        selecionar(binding.spEstilo, Tipo.ESTILO.indiceDe(extrairCampo(texto, "Estilo")))
                     }
                 }
 
             } catch (e: Exception) {
-                resposta.text = getString(R.string.register_err_analyze, e.message)
+                binding.resposta.text = getString(R.string.register_err_analyze, e.message)
             } finally {
-                btnAnalisar.isEnabled = true
+                binding.btnAnalisar.isEnabled = true
             }
         }
     }
@@ -293,12 +273,12 @@ class CadastroActivity : AppCompatActivity() {
         val texto = analiseAtual
 
         if (uri == null || texto == null) {
-            resposta.text = getString(R.string.register_analyze_before_save)
+            binding.resposta.text = getString(R.string.register_analyze_before_save)
             return
         }
 
-        btnSalvar.isEnabled = false
-        resposta.text = getString(R.string.register_saving)
+        binding.btnSalvar.isEnabled = false
+        binding.resposta.text = getString(R.string.register_saving)
 
         lifecycleScope.launch {
             try {
@@ -315,13 +295,13 @@ class CadastroActivity : AppCompatActivity() {
 
                 banco.roupaDao().inserir(roupa)
 
-                resposta.setMarkdown("${getString(R.string.register_saved_msg)}\n\n$texto")
-                btnSalvar.visibility = View.GONE
+                binding.resposta.setMarkdown("${getString(R.string.register_saved_msg)}\n\n$texto")
+                binding.btnSalvar.visibility = View.GONE
 
             } catch (e: Exception) {
-                resposta.text = getString(R.string.register_err_save, e.message)
+                binding.resposta.text = getString(R.string.register_err_save, e.message)
             } finally {
-                btnSalvar.isEnabled = true
+                binding.btnSalvar.isEnabled = true
             }
         }
     }

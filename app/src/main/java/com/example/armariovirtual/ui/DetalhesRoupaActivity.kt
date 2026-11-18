@@ -1,5 +1,6 @@
 package com.example.armariovirtual.ui
 
+import com.example.armariovirtual.databinding.ActivityDetalhesRoupaBinding
 import com.example.armariovirtual.R
 import com.example.armariovirtual.data.ArmarioDatabase
 import com.example.armariovirtual.model.Roupa
@@ -12,9 +13,6 @@ import com.example.armariovirtual.util.setMarkdown
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
-import android.widget.ImageView
-import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.lifecycleScope
@@ -24,8 +22,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 
-/** Detalhes de uma peça*/
+/** Detalhes de uma peça: editar, compartilhar (Intent implícita) e excluir. */
 class DetalhesRoupaActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityDetalhesRoupaBinding
 
     private lateinit var banco: ArmarioDatabase
 
@@ -34,8 +34,9 @@ class DetalhesRoupaActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_detalhes_roupa)
-        configurarToolbar()
+        binding = ActivityDetalhesRoupaBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+        configurarToolbar(binding.toolbar)
 
         banco = ArmarioDatabase.getInstance(this)
 
@@ -47,17 +48,17 @@ class DetalhesRoupaActivity : AppCompatActivity() {
         }
 
         // Intent explícita: abre o CadastroActivity em modo edição
-        findViewById<Button>(R.id.btnEditarRoupa).setOnClickListener {
+        binding.btnEditarRoupa.setOnClickListener {
             val intent = Intent(this, CadastroActivity::class.java)
             intent.putExtra("roupa_id", roupaId)
             startActivity(intent)
         }
 
-        findViewById<Button>(R.id.btnCompartilharRoupa).setOnClickListener {
+        binding.btnCompartilharRoupa.setOnClickListener {
             roupaAtual?.let { compartilhar(it) }
         }
 
-        findViewById<Button>(R.id.btnExcluirRoupa).setOnClickListener {
+        binding.btnExcluirRoupa.setOnClickListener {
             roupaAtual?.let { confirmarExclusao(it) }
         }
     }
@@ -80,22 +81,22 @@ class DetalhesRoupaActivity : AppCompatActivity() {
 
             roupaAtual = roupa
 
-            findViewById<TextView>(R.id.nomeDetalhes).text =
+            binding.nomeDetalhes.text =
                 Tipo.CATEGORIA.rotulo(this@DetalhesRoupaActivity, roupa.nome)
 
-            findViewById<TextView>(R.id.corDetalhes).text = getString(
+            binding.corDetalhes.text = getString(
                 R.string.item_color, Tipo.COR.rotulo(this@DetalhesRoupaActivity, roupa.cor)
             )
 
-            findViewById<TextView>(R.id.estiloDetalhes).text = getString(
+            binding.estiloDetalhes.text = getString(
                 R.string.item_style, Tipo.ESTILO.rotulo(this@DetalhesRoupaActivity, roupa.estilo)
             )
 
-            findViewById<TextView>(R.id.analiseDetalhes).setMarkdown(
+            binding.analiseDetalhes.setMarkdown(
                 roupa.analise.ifBlank { getString(R.string.detail_analysis_unavailable) }
             )
 
-            findViewById<ImageView>(R.id.imagemDetalhes)
+            binding.imagemDetalhes
                 .carregarImagem(this@DetalhesRoupaActivity, roupa.caminhoImagem, 360, 320)
         }
     }
