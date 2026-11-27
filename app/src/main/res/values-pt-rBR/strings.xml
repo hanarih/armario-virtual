@@ -122,6 +122,7 @@
     <string name="rate_photo_selected">Foto selecionada! Agora você pode avaliar seu look.</string>
     <string name="rate_choose_first">Escolha ou tire uma foto do seu look primeiro.</string>
     <string name="rate_err">Erro ao avaliar o look: %1$s</string>
+    <string name="search_hint">Buscar roupas</string>
     <string-array name="categoria_rotulos">
         <item>Camisetas</item>
         <item>Camisas</item>
