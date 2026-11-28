@@ -150,7 +150,6 @@ class ArmarioActivity : AppCompatActivity() {
                     rotuloCategoria.contains(busca, ignoreCase = true) ||
                     rotuloCor.contains(busca, ignoreCase = true) ||
                     rotuloEstilo.contains(busca, ignoreCase = true)
-
             (categoria == null || roupa.nome == categoria) &&
                     (cor == null || roupa.cor == cor) &&
                     (estilo == null || roupa.estilo == estilo) &&
