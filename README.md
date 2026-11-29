@@ -1,7 +1,15 @@
-### Armário Virtual
+### Hana 
+**"Seu armário, agora com um assistente pessoal."**
 
 Aplicativo Android, feito em Kotlin, para organizar o guarda-roupa pelo celular. Dá para cadastrar roupas com foto, montar looks e usar a inteligência artificial do Gemini para analisar as peças e sugerir combinações.
 
+### Sobre o projeto
+
+**Marca fictícia: Hana**
+
+**Produto/serviço:** Serviço de organização de guarda-roupa e consultoria de looks.
+
+**Por que é importante:** Escolher o que vestir todos os dias consome tempo e energia. Nosso assistente elimina a indecisão na frente do guarda-roupa e ajuda você a redescobrir e combinar peças que já tem, aproveitando ao máximo o seu armário sem precisar comprar roupas novas.
 
 ### Funcionalidades
 
@@ -15,7 +23,7 @@ Aplicativo Android, feito em Kotlin, para organizar o guarda-roupa pelo celular.
 
 ### Evolução do projeto
 
-O app foi construído em seis etapas. Cada uma partiu da anterior, sem refazer o que já funcionava.
+O app foi construído em sete etapas. Cada uma partiu da anterior, sem refazer o que já funcionava.
 
 **Etapa 1 — Base funcional**
 
@@ -29,7 +37,7 @@ O app foi construído em seis etapas. Cada uma partiu da anterior, sem refazer o
 - Aplicação do Material Design 3 com a paleta do projeto (vermelho, azul claro, preto e creme).
 - O app passou a seguir o tema do sistema (claro ou escuro), com as cores definidas em `colors.xml` e `themes.xml` e uma versão de cada em `values-night`.
 - A tela inicial virou um painel com cards e ícones, e as demais telas ganharam barra superior com botão de voltar, cards e filtros estilizados.
-- Novo ícone do aplicativo.
+- Primeiro ícone do aplicativo.
 
 **Etapa 3 — Desempenho e respostas do Gemini**
 
@@ -61,6 +69,12 @@ O app foi construído em seis etapas. Cada uma partiu da anterior, sem refazer o
 - **ViewBinding** no lugar de `findViewById` em todas as telas.
 - **ConstraintLayout** como layout principal das 9 telas.
 
+**Etapa 7 — Busca e identidade do app**
+
+- **Busca por texto** no armário `(ArmarioActivity)`: um campo que filtra a lista junto com os filtros de categoria, cor e estilo. A busca compara o texto digitado com os nomes já traduzidos (função `rotulo` do `Tipo`), então funciona em português e em inglês.
+- Novo **nome** e novo **ícone** do aplicativo, gerado pelo Image Asset do Android Studio.
+- **Ordenação** do armário por mais recentes, mais antigas e categoria A–Z.
+
 ### Antes e depois
 
 | | Início do projeto | Versão final |
@@ -73,6 +87,7 @@ O app foi construído em seis etapas. Cada uma partiu da anterior, sem refazer o
 | Acesso às views | `findViewById` | ViewBinding |
 | Código | Todas as classes em uma pasta | Organizado em pacotes |
 | Banco de dados | Um banco por tela | Instância única |
+| Busca no armário | Só filtros | Filtros e busca por texto |
 
 ### Requisitos do trabalho
 
@@ -95,3 +110,7 @@ Kotlin, Room, RecyclerView, ViewBinding, ConstraintLayout, Material Design 3, Co
 
 - Os dados ficam salvos só no aparelho.
 - A análise do Gemini precisa de internet.
+
+### Dificuldades e limitações
+- Dependência de Internet para analisar as roupas
+- App ainda não tem sincronização entre dispositivos
