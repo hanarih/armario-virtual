@@ -173,4 +173,10 @@
         <item>Outing</item>
         <item>Gym</item>
     </string-array>
+    <string name="label_sort">Sort by</string>
+    <string-array name="ordenar_opcoes">
+        <item>Newest first</item>
+        <item>Oldest first</item>
+        <item>Category (A-Z)</item>
+    </string-array>
 </resources>

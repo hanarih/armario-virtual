@@ -173,4 +173,10 @@
         <item>Passeio</item>
         <item>Academia</item>
     </string-array>
+    <string name="label_sort">Ordenar por</string>
+    <string-array name="ordenar_opcoes">
+        <item>Mais recentes</item>
+        <item>Mais antigas</item>
+        <item>Categoria (A-Z)</item>
+    </string-array>
 </resources>
