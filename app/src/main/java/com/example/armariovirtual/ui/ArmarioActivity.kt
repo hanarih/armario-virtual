@@ -17,6 +17,7 @@ import android.widget.ArrayAdapter
 import android.widget.Spinner
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -61,6 +62,11 @@ class ArmarioActivity : AppCompatActivity() {
         configurarFiltro(binding.filtroCategoria, Tipo.CATEGORIA)
         configurarFiltro(binding.filtroCor, Tipo.COR)
         configurarFiltro(binding.filtroEstilo, Tipo.ESTILO)
+        configuracaoOrdenar()
+
+        // toda vez que o texto mudar, chama o atualizar lista
+        binding.campoBusca.doAfterTextChanged { atualizarLista() }
+
     }
 
     /** Pergunta antes de apagar a peça (mesma confirmação da tela de detalhes). */
@@ -133,13 +139,31 @@ class ArmarioActivity : AppCompatActivity() {
         val cor = valorDoFiltro(binding.filtroCor, Tipo.COR)
         val estilo = valorDoFiltro(binding.filtroEstilo, Tipo.ESTILO)
 
+        val busca = binding.campoBusca.text.toString().trim()
+
         val filtradas = todasRoupas.filter { roupa ->
+
+            val rotuloCategoria = Tipo.CATEGORIA.rotulo(this, roupa.nome)
+            val rotuloCor = Tipo.COR.rotulo(this, roupa.cor)
+            val rotuloEstilo = Tipo.ESTILO.rotulo(this, roupa.estilo)
+
+            val igualABusca = busca.isEmpty() ||
+                    rotuloCategoria.contains(busca, ignoreCase = true) ||
+                    rotuloCor.contains(busca, ignoreCase = true) ||
+                    rotuloEstilo.contains(busca, ignoreCase = true)
             (categoria == null || roupa.nome == categoria) &&
                     (cor == null || roupa.cor == cor) &&
-                    (estilo == null || roupa.estilo == estilo)
+                    (estilo == null || roupa.estilo == estilo) &&
+                    igualABusca
         }
 
-        adaptador.submitList(filtradas)
+        val ordenadas = when (binding.ordenar.selectedItemPosition) {
+            0 -> filtradas.sortedByDescending { it.id }
+            1 -> filtradas.sortedBy { it.id }
+            else -> filtradas.sortedBy { Tipo.CATEGORIA.rotulo(this, it.nome) }
+        }
+
+        adaptador.submitList(ordenadas)
 
         binding.contadorRoupas.text =
             getString(R.string.wardrobe_count, filtradas.size, todasRoupas.size)
@@ -151,6 +175,30 @@ class ArmarioActivity : AppCompatActivity() {
             )
         } else {
             binding.textoVazio.visibility = View.GONE
+        }
+    }
+
+    private fun configuracaoOrdenar(){
+
+        val opcoes = resources.getStringArray(R.array.ordenar_opcoes).toList()
+
+        val adaptadorSpinner = ArrayAdapter(this, R.layout.item_spinner, opcoes)
+        adaptadorSpinner.setDropDownViewResource(R.layout.item_spinner_dropdown)
+        binding.ordenar.adapter = adaptadorSpinner
+
+        binding.ordenar.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(
+                parent: AdapterView<*>?,
+                view: View?,
+                position: Int,
+                id: Long
+            ) {
+                atualizarLista()
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) {
+
+            }
         }
     }
 }

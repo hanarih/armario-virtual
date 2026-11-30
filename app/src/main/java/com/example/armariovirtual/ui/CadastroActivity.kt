@@ -39,12 +39,12 @@ class CadastroActivity : AppCompatActivity() {
 
     private lateinit var banco: ArmarioDatabase
 
-    private var roupaId = 0                      // 0 = adicionando; diferente de 0 = editando
+    private var roupaId = 0
     private val editando: Boolean get() = roupaId != 0
 
-    private var imagemSelecionada: Uri? = null   // foto escolhida agora
+    private var imagemSelecionada: Uri? = null
     private var fotoCameraUri: Uri? = null
-    private var imagemSalva: String? = null      // foto que já estava salva (edição)
+    private var imagemSalva: String? = null
     private var analiseAtual: String? = null
 
     private val selecionarFoto = registerForActivityResult(
@@ -136,8 +136,6 @@ class CadastroActivity : AppCompatActivity() {
         }
     }
 
-    // ------------------------------------------------------------------ edição
-
     private fun prepararEdicao() {
         binding.toolbar.setTitle(R.string.register_title_edit)
 
@@ -184,7 +182,6 @@ class CadastroActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             try {
-                // a foto continua a mesma; só categoria, cor, estilo (e a análise) mudam
                 val roupa = Roupa(
                     id = roupaId,
                     nome = Tipo.CATEGORIA.chaves[binding.spCategoria.selectedItemPosition],
@@ -208,8 +205,6 @@ class CadastroActivity : AppCompatActivity() {
             }
         }
     }
-
-    // ------------------------------------------------------------------ analisar (Gemini)
 
     private fun analisar() {
         val uri = imagemSelecionada
@@ -265,8 +260,6 @@ class CadastroActivity : AppCompatActivity() {
             }
         }
     }
-
-    // ------------------------------------------------------------------ salvar (novo)
 
     private fun salvarNova() {
         val uri = imagemSelecionada

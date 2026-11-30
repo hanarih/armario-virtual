@@ -62,11 +62,11 @@
                     android:background="@drawable/bg_logo_badge">
 
                     <ImageView
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
                         android:layout_gravity="center"
                         android:importantForAccessibility="no"
-                        android:src="@drawable/ic_checkroom"
+                        android:src="@drawable/logo_hana"
                         android:tint="@color/brand_cream" />
                 </FrameLayout>
             </LinearLayout>
