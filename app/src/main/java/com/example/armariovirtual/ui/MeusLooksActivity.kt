@@ -88,7 +88,6 @@ class MeusLooksActivity : AppCompatActivity() {
 
             for (look in looksFiltrados) {
 
-                // visual do card definido em res/layout/item_look.xml
                 val card = ItemLookBinding.inflate(layoutInflater, binding.listaLooks, false)
 
                 card.root.setOnClickListener {

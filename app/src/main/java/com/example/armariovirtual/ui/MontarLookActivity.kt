@@ -72,7 +72,6 @@ class MontarLookActivity : AppCompatActivity() {
 
             for (roupa in roupas) {
 
-                // visual do item definido em res/layout/item_peca_look.xml
                 val item = ItemPecaLookBinding.inflate(layoutInflater, binding.listaPecasLook, false)
 
                 item.imagemPeca
@@ -100,7 +99,6 @@ class MontarLookActivity : AppCompatActivity() {
                     }
                 }
 
-                // tocar em qualquer parte do card marca/desmarca a peça
                 item.root.setOnClickListener { checkBox.toggle() }
 
                 binding.listaPecasLook.addView(item.root)

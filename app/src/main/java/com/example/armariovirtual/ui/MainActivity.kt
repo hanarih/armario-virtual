@@ -34,7 +34,6 @@ class MainActivity : AppCompatActivity() {
         abrirAoClicar(binding.btnLooksOcasion, LooksPorOcasionActivity::class.java)
         abrirAoClicar(binding.btnAvaliarLook, AvaliarLookActivity::class.java)
 
-        // Mantém o respiro de 20dp do layout somando-o às barras do sistema
         val margem = dp(20)
         ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
