@@ -111,6 +111,4 @@ Kotlin, Room, RecyclerView, ViewBinding, ConstraintLayout, Material Design 3, Co
 - Os dados ficam salvos só no aparelho.
 - A análise do Gemini precisa de internet.
 
-### Dificuldades e limitações
-- Dependência de Internet para analisar as roupas
-- App ainda não tem sincronização entre dispositivos
+
