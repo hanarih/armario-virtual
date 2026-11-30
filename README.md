@@ -111,4 +111,16 @@ Kotlin, Room, RecyclerView, ViewBinding, ConstraintLayout, Material Design 3, Co
 - Os dados ficam salvos só no aparelho.
 - A análise do Gemini precisa de internet.
 
+### Aviso importante para executar o app
+
+As funções com inteligência artificial (analisar roupa, montar look, looks por ocasião e avaliar look) usam o Gemini pelo Firebase, protegido pelo **Firebase App Check**. O projeto está configurado em modo de depuração, e nesse modo **cada aparelho ou emulador gera um token próprio**, que precisa ser cadastrado no projeto do Firebase.
+
+Por isso, ao rodar o app em um dispositivo novo, a análise pode falhar com a mensagem **"Firebase App Check token is invalid"**. **Isso não é um erro do aplicativo**: é a proteção do Firebase funcionando, e o dispositivo só precisa ser autorizado.
+
+**Como liberar um dispositivo:**
+
+1. Rode o app pelo Android Studio e toque em uma função de IA (por exemplo, *Analisar roupa*), para o erro aparecer.
+2. Abra o **Logcat** e filtre por `DebugAppCheckProvider`. Vai aparecer uma linha com o token de depuração (uma sequência longa de letras e números).
+3. Envie esse token para **um dos donos do projeto**, que o cadastrará em *Firebase Console → App Check → Gerenciar tokens de depuração*.
+4. Depois do cadastro, a análise passa a funcionar nesse dispositivo.
 
